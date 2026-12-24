@@ -1,0 +1,31 @@
+{
+  "name": "AV Vedic Astro — Personal Kundli & Jyotish",
+  "short_name": "AV Astro",
+  "description": "100% Ad-Free Personal Vedic Kundli, D-1/D-9 Charts, Dasha, Gochar, Dosha Audit & Upaay App.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9F0",
+  "theme_color": "#6B1D2B",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
