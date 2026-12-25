@@ -1,4 +1,4 @@
-const CACHE_NAME = 'av-vedic-astro-v4';
+const CACHE_NAME = 'av-vedic-astro-v5-1';
 const ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,6 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  // Never cache external geocoding API calls; let them go live online
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   e.respondWith(
