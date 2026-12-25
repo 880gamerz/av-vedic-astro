@@ -1,17 +1,11 @@
-# AV Vedic Astro — Ad-Free Personal Kundli Web & Mobile PWA
+# AV Vedic Astro v4 — Private Family Edition + All-India Online City Search
 
-100% Free, Ad-Free, Offline-Capable Vedic Astrology Web Page & Installable Mobile App (PWA) hosted on GitHub Pages.
-
-## Features
-- **Preloaded Accurate Profile (Abhinav Ankesh)** + **Dynamic Unlimited Kundli Generator** (40+ Indian Cities + Custom Lat/Lon).
-- **Lahiri / Chitrapaksha Sidereal Engine** (Real-time client-side JavaScript — zero server or API keys required).
-- **Lagna (D-1) & Navamsha (D-9)** North Indian Diamond SVG Charts.
-- **Complete Planetary Audit:** Uchch, Neech, Neech Bhanga, Swagrahi, Ast (Combust), Vakri (Retrograde), Stambhi, and Vargottama.
-- **Dosha Inspector:** Kaal Sarp / Kaal Amrit Wheel, 3-Way Mangal Dosh with cancellation, Live Shani Sade Sati & Dhaiya, Gandmool, Pitra & Kemadruma.
-- **Accurate Vimshottari Mahadasha & Expandable Antardasha** (Zero double-counting bug).
-- **Live Gochar (Today's Planetary Transits)** + **Daily 5-Minute Routine Checklist** + **108-Bead Digital Jap Mala Counter** + **Hindi / Hinglish Toggle** + **Print / Save PDF**.
-
-## Quick GitHub Pages Setup
-1. Upload all 6 files (`index.html`, `manifest.json`, `sw.js`, `icon.svg`, `icon-192.png`, `icon-512.png`) to the root of your GitHub repository.
-2. Go to **Settings → Pages → Build and deployment → Branch: `main` / `/ (root)` → Save**.
-3. Open your live URL `https://<your-username>.github.io/<repo-name>/` on Chrome (Android) or Safari (iPhone) and tap **Install App / Add to Home Screen**!
+## Key Upgrades in v4
+1. **100% Blank Start (Zero Hardcoded DOB / Personal Data):** Safe to share with anyone — every user enters their own details and data stays strictly in their own device's `localStorage`.
+2. **All-India Online City / Town / Village Search:** Search literally any city, town, district, or village in India online (via free OpenStreetMap Nominatim + Photon fallback, plus 75+ offline Indian cities fallback) — auto-fills exact Latitude & Longitude for Kundli, Kundli Milan, and Top Live Sunrise/Sunset/Rahu Kaal!
+3. **Private Family Access Passcode Lock:** Built-in SHA-256 Passcode Gate blocks unauthorized visitors.
+   - **Default Family Passcode:** `108108`
+   - To change the passcode: unlock app → tap the 🔒 icon in the header → generate your new SHA-256 hash → paste into `PASSCODE_SHA256` in `index.html`.
+   - To disable the lock: set `PASSCODE_ENABLED = false` in `index.html`.
+4. **How to Host from a PRIVATE GitHub Repo for FREE:**
+   - Free GitHub Pages requires a Public repo, **OR** you can make your GitHub repo **Private** and deploy it for ₹0 on **Cloudflare Pages** (`pages.cloudflare.com`) or **Netlify** (`app.netlify.com`) — both connect directly to Private GitHub repos for free!

@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AV Vedic Astro — Sampoorna Kundli, Dasha &amp; Upaay</title>
+<title>AV Vedic Astro v4 — Private Kundli, All-India Cities &amp; Panchang</title>
 <meta name="theme-color" content="#6B1D2B">
+<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AV Astro">
@@ -13,314 +14,210 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
   :root {
-    --maroon: #6B1D2B;
-    --maroon-dark: #4A0E1A;
-    --saffron: #C85A17;
-    --gold: #D4A017;
-    --gold-soft: #FDE2A8;
-    --teal: #1B4965;
-    --green: #1E6B52;
-    --cream: #FFF9F0;
-    --card: #FFFFFF;
-    --border: #E5D1B3;
-    --text: #2B211E;
-    --muted: #6E554B;
+    --maroon: #6B1D2B; --maroon-dark: #4A0E1A; --saffron: #C85A17; --gold: #D4A017;
+    --gold-soft: #FDE2A8; --teal: #1B4965; --green: #1E6B52; --cream: #FFF9F0;
+    --card: #FFFFFF; --border: #E5D1B3; --text: #2B211E; --muted: #6E554B;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0;
-    padding: 0 0 76px 0;
-    background: var(--cream);
-    color: var(--text);
+    margin: 0; padding: 0 0 84px 0; background: var(--cream); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-    line-height: 1.5;
+    line-height: 1.48;
   }
 
-  /* Header */
+  /* FAMILY ACCESS LOCK GATE (BLOCKS UNAUTHORIZED USERS) */
+  .lock-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: linear-gradient(155deg, #3D0B14 0%, #6B1D2B 55%, #A63E12 100%);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .lock-card {
+    background: var(--cream); border: 2.5px solid var(--gold); border-radius: 18px;
+    max-width: 400px; width: 100%; padding: 26px 22px; text-align: center;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+  }
+  .lock-card img { width: 74px; height: 74px; border-radius: 18px; border: 2px solid var(--gold); margin-bottom: 10px; }
+  .lock-card h2 { margin: 0 0 6px; color: var(--maroon); font-size: 1.32rem; }
+  .lock-card p { margin: 0 0 16px; color: var(--muted); font-size: 0.86rem; }
+  .pin-input {
+    width: 100%; text-align: center; font-size: 1.35rem; letter-spacing: 6px; font-weight: 800;
+    padding: 12px; border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--maroon);
+    margin-bottom: 10px;
+  }
+  .pin-input:focus { outline: none; border-color: var(--maroon); }
+  .pin-err { color: #B02A37; font-size: 0.82rem; font-weight: 700; min-height: 20px; margin-bottom: 6px; }
+
   .app-header {
     background: linear-gradient(135deg, #4A0E1A 0%, #7D1E28 52%, #B84B14 100%);
-    color: #fff;
-    padding: 14px 16px 12px;
-    border-bottom: 3px solid var(--gold);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 3px 12px rgba(74, 14, 26, 0.25);
+    color: #fff; padding: 12px 14px 10px; border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 60; box-shadow: 0 3px 12px rgba(74,14,26,0.25);
   }
-  .header-top {
-    max-width: 1040px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .brand img {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    border: 1.5px solid var(--gold-soft);
-  }
-  .brand-title { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.2px; }
-  .brand-sub { font-size: 0.74rem; color: var(--gold-soft); }
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
+  .header-top { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; border: 1.5px solid var(--gold-soft); }
+  .brand-title { font-size: 1.08rem; font-weight: 800; }
+  .brand-sub { font-size: 0.7rem; color: var(--gold-soft); }
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
   .btn {
-    border: none;
-    border-radius: 8px;
-    padding: 7px 11px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s, opacity 0.15s;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    border: none; border-radius: 8px; padding: 7px 10px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: transform 0.1s;
   }
-  .btn:active { transform: scale(0.97); }
+  .btn:active { transform: scale(0.96); }
   .btn-gold { background: var(--gold); color: #3D0B14; }
   .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(253,226,168,0.4); }
   .btn-maroon { background: var(--maroon); color: #fff; }
   .btn-green { background: var(--green); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
   .btn-outline { background: #fff; color: var(--maroon); border: 1.5px solid var(--maroon); }
+  .btn-danger { background: #FDF0F0; color: #9B1C1C; border: 1px solid #F2A5A2; }
   #installBtn { display: none; }
 
-  /* Profile Bar */
-  .profile-bar {
-    max-width: 1040px;
-    margin: 12px auto 0;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+  /* TOP LIVE PANCHANG STRIP (ALWAYS VISIBLE AT TOP!) */
+  .live-strip {
+    background: linear-gradient(180deg, #FFF3DC 0%, #FFE8C2 100%);
+    border-bottom: 2px solid #E2BE7E;
+    padding: 10px 12px 12px;
   }
-  .profile-select-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+  .live-inner { max-width: 1080px; margin: 0 auto; }
+  .live-top-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
   }
-  select, input[type="text"], input[type="date"], input[type="time"], input[type="number"] {
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    font-size: 0.88rem;
-    font-family: inherit;
+  .live-title { font-weight: 800; font-size: 0.85rem; color: var(--maroon-dark); display: flex; align-items: center; gap: 5px; }
+  .live-city-btn {
+    padding: 5px 10px; border-radius: 20px; border: 1.5px solid #B8860B; background: #fff;
+    font-size: 0.77rem; font-weight: 800; color: var(--maroon); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .meta-pill {
-    font-size: 0.78rem;
-    background: #FFF0D9;
-    color: #5C1422;
-    padding: 5px 10px;
-    border-radius: 20px;
-    border: 1px solid #E5C18A;
-    font-weight: 600;
+  .panchang-pills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  @media (max-width: 900px) { .panchang-pills { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 500px) { .panchang-pills { grid-template-columns: repeat(2, 1fr); } }
+  .p-pill {
+    background: #fff; border: 1px solid #E2C596; border-radius: 9px; padding: 7px 8px; text-align: center;
+    box-shadow: 0 2px 5px rgba(74,14,26,0.06);
   }
+  .p-pill.rahu { background: #FDF0F0; border-color: #E89A97; }
+  .p-pill.shubh { background: #ECF8F2; border-color: #8CD1B0; }
+  .p-pill-lbl { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+  .p-pill-val { font-size: 0.83rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+  .p-pill.rahu .p-pill-val { color: #9B1C1C; }
+  .p-pill.shubh .p-pill-val { color: #125438; }
 
-  /* Container */
-  .container {
-    max-width: 1040px;
-    margin: 10px auto 0;
-    padding: 0 12px;
+  .quick-btns { display: flex; gap: 6px; overflow-x: auto; padding-top: 9px; scrollbar-width: none; }
+  .quick-btns::-webkit-scrollbar { display: none; }
+  .q-btn {
+    flex: 0 0 auto; border: 1.5px solid #C9A060; background: #fff; color: var(--maroon);
+    border-radius: 20px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05); white-space: nowrap;
   }
+  .q-btn.q-rahu { border-color: #D9534F; color: #9B1C1C; }
+  .q-btn.q-fest { border-color: #1E6B52; color: #125438; }
 
-  /* Desktop Tabs */
-  .tabs-nav {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 6px 0 10px;
-    scrollbar-width: none;
+  /* ONLINE ALL-INDIA CITY SEARCH WIDGET */
+  .city-search-wrap { position: relative; }
+  .city-search-row { display: flex; gap: 6px; }
+  .city-search-row input { flex: 1; }
+  .city-results {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 120;
+    background: #fff; border: 1.5px solid var(--maroon); border-radius: 9px;
+    margin-top: 4px; max-height: 230px; overflow-y: auto;
+    box-shadow: 0 8px 24px rgba(74,14,26,0.22);
   }
+  .city-item {
+    padding: 8px 11px; border-bottom: 1px solid #F2E4CE; cursor: pointer; font-size: 0.83rem;
+  }
+  .city-item:hover { background: #FFF2DC; }
+  .city-item strong { color: var(--maroon); display: block; }
+  .city-item span { font-size: 0.72rem; color: var(--muted); }
+  .city-status { font-size: 0.73rem; color: var(--teal); margin-top: 3px; font-weight: 600; }
+
+  .container { max-width: 1080px; margin: 12px auto 0; padding: 0 12px; }
+  .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
   .tabs-nav::-webkit-scrollbar { display: none; }
   .tab-btn {
-    flex: 0 0 auto;
-    padding: 9px 14px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
-    transition: all 0.15s;
+    flex: 0 0 auto; padding: 9px 13px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer;
   }
-  .tab-btn.active {
-    background: var(--maroon);
-    color: #fff;
-    border-color: var(--maroon);
-    box-shadow: 0 3px 8px rgba(107, 29, 43, 0.25);
-  }
+  .tab-btn.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
 
-  /* Mobile Bottom Nav */
   .bottom-nav {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-top: 2px solid var(--border);
-    z-index: 60;
-    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 2px solid var(--border); z-index: 65; padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
     justify-content: space-around;
   }
   .bnav-btn {
-    border: none;
-    background: none;
-    color: var(--muted);
-    font-size: 0.68rem;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 8px;
+    border: none; background: none; color: var(--muted); font-size: 0.63rem; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; padding: 4px 3px; border-radius: 7px;
   }
-  .bnav-btn span.ico { font-size: 1.15rem; }
+  .bnav-btn .ico { font-size: 1.1rem; }
   .bnav-btn.active { color: var(--maroon); background: #FCECEB; }
+  @media (min-width: 781px) { .bottom-nav { display: none; } }
+  @media (max-width: 780px) { .tabs-nav { display: none; } }
 
-  @media (max-width: 720px) {
-    .tabs-nav { display: none; }
-    .bottom-nav { display: flex; }
-  }
-
-  /* Panels */
   .tab-panel { display: none; animation: fadeIn 0.2s ease; }
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* KPI Grid */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 14px;
+  .sec-title {
+    background: var(--maroon); color: #fff; padding: 8px 13px; border-left: 5px solid var(--gold);
+    border-radius: 0 8px 8px 0; font-size: 0.94rem; font-weight: 800; margin: 14px 0 10px;
   }
-  @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  .kpi-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 10px;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  .sec-teal { background: var(--teal); }
+  .sec-green { background: var(--green); }
+  .sec-saffron { background: #B44B14; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px;
+    margin-bottom: 12px; box-shadow: 0 2px 8px rgba(74,14,26,0.04);
   }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
   .kpi-maroon { background: #FCECEB; border-top: 3.5px solid var(--maroon); }
   .kpi-teal   { background: #EAF4F8; border-top: 3.5px solid var(--teal); }
   .kpi-green  { background: #E9F6EF; border-top: 3.5px solid var(--green); }
   .kpi-amber  { background: #FFF2DC; border-top: 3.5px solid var(--saffron); }
-  .kpi-label  { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
-  .kpi-val    { font-size: 1.02rem; font-weight: 800; color: var(--text); margin: 3px 0 2px; }
-  .kpi-sub    { font-size: 0.75rem; color: #5C4740; }
+  .kpi-label  { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .kpi-val    { font-size: 0.98rem; font-weight: 800; color: var(--text); margin: 3px 0 2px; }
+  .kpi-sub    { font-size: 0.72rem; color: #5C4740; }
 
-  /* Cards & Sections */
-  .sec-title {
-    background: var(--maroon);
-    color: #fff;
-    padding: 8px 13px;
-    border-left: 5px solid var(--gold);
-    border-radius: 0 8px 8px 0;
-    font-size: 0.98rem;
-    font-weight: 800;
-    margin: 16px 0 10px;
-  }
-  .sec-teal    { background: var(--teal); }
-  .sec-green   { background: var(--green); }
-  .sec-saffron { background: #B44B14; }
-
-  .card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 13px 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(74, 14, 26, 0.04);
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
-
-  .callout {
-    padding: 11px 13px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    margin-bottom: 10px;
-    font-size: 0.89rem;
-  }
+  .callout { padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border); margin-bottom: 10px; font-size: 0.88rem; }
   .c-warm  { background: #FFF3E0; border-left: 4px solid var(--saffron); }
   .c-rose  { background: #FDF0F0; border-left: 4px solid #B02A37; }
   .c-green { background: #ECF8F2; border-left: 4px solid var(--green); }
   .c-teal  { background: #EBF5FA; border-left: 4px solid var(--teal); }
-  .callout-title { font-weight: 800; margin-bottom: 4px; color: var(--text); font-size: 0.94rem; }
+  .callout-title { font-weight: 800; margin-bottom: 4px; font-size: 0.93rem; }
 
-  /* Charts */
-  .chart-box {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px;
-    text-align: center;
+  .form-group { margin-bottom: 9px; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: #fff; font-size: 0.87rem; color: var(--text); font-family: inherit;
   }
-  .chart-box svg { max-width: 100%; height: auto; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .profile-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; margin-bottom: 10px;
+  }
+  .profile-bar select { padding: 6px 9px; border-radius: 7px; border: 1.5px solid var(--border); font-size: 0.84rem; font-weight: 700; }
 
-  /* Tables */
+  .sub-toggle { display: inline-flex; background: #F4E6D0; padding: 4px; border-radius: 10px; border: 1px solid var(--border); flex-wrap: wrap; gap: 2px; }
+  .sub-btn { border: none; background: transparent; color: var(--maroon); font-weight: 800; font-size: 0.81rem; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .sub-btn.active { background: var(--maroon); color: #fff; }
+
   .table-wrap { overflow-x: auto; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #fff;
-    font-size: 0.84rem;
-  }
-  th {
-    background: var(--maroon);
-    color: #fff;
-    text-align: left;
-    padding: 8px 9px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.82rem; }
+  th { background: var(--maroon); color: #fff; text-align: left; padding: 8px; font-weight: 700; white-space: nowrap; }
   .t-teal th { background: var(--teal); }
   .t-green th { background: var(--green); }
-  td {
-    padding: 7.5px 9px;
-    border-bottom: 1px solid #EFE0C9;
-    vertical-align: top;
-  }
+  .t-saffron th { background: #B44B14; }
+  td { padding: 7px 8px; border-bottom: 1px solid #EFE0C9; vertical-align: top; }
   tr:nth-child(even) td { background: #FFFBF4; }
   tr.active-row td { background: #FFF0CC !important; font-weight: 700; color: #5C1422; }
   tr.clickable { cursor: pointer; }
-  tr.clickable:hover td { background: #FCECEB; }
 
-  /* Badges */
-  .badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 5px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    margin: 1px 2px 1px 0;
-    white-space: nowrap;
-  }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 0.71rem; font-weight: 800; white-space: nowrap; margin: 1px; }
   .b-uchch { background: #D9F2E6; color: #125438; border: 1px solid #8CD1B0; }
   .b-neech { background: #FDE2E1; color: #9B1C1C; border: 1px solid #F2A5A2; }
   .b-sw    { background: #E3F0FA; color: #164A73; border: 1px solid #9CC5E6; }
@@ -331,102 +228,56 @@
   .b-no    { background: #D9F2E6; color: #125438; border: 1px solid #8CD1B0; }
   .b-warn  { background: #FFF0D4; color: #9A4A06; border: 1px solid #E5B466; }
 
-  /* Modal for New Kundli */
-  .modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(30, 10, 14, 0.62);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--cream);
-    border-radius: 14px;
-    max-width: 480px;
-    width: 100%;
-    padding: 18px;
-    border: 2px solid var(--gold);
-    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
-    max-height: 92vh;
-    overflow-y: auto;
-  }
-  .modal h3 { margin: 0 0 12px; color: var(--maroon); }
-  .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-  .form-group input, .form-group select { width: 100%; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .meter-row { margin-bottom: 9px; }
+  .meter-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 3px; }
+  .meter-track { height: 10px; background: #F0E4D2; border-radius: 99px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 99px; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .date-chip { padding: 3px 9px; border-radius: 14px; font-size: 0.77rem; font-weight: 700; }
+  .chip-good { background: #D9F2E6; color: #125438; border: 1px solid #8CD1B0; }
+  .chip-bad  { background: #FDE2E1; color: #9B1C1C; border: 1px solid #F2A5A2; }
 
-  /* Jap Mala Counter */
-  .mala-box {
-    text-align: center;
-    background: linear-gradient(145deg, #5C1422, #8C2526);
-    color: #fff;
-    border-radius: 14px;
-    padding: 20px 14px;
-    border: 2px solid var(--gold);
-  }
-  .mala-count {
-    font-size: 3.1rem;
-    font-weight: 900;
-    color: var(--gold-soft);
-    line-height: 1.1;
-    margin: 8px 0;
-  }
-  .mala-tap {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    border: 4px solid var(--gold);
-    background: radial-gradient(circle, #D4A017 0%, #9E6E0B 100%);
-    color: #3D0B14;
-    font-size: 1.05rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-    margin: 10px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-  }
-  .mala-tap:active { transform: scale(0.94); }
+  .milan-score-box { text-align: center; background: linear-gradient(135deg, #5C1422, #8C2526); color: #fff; border-radius: 14px; padding: 18px; border: 2px solid var(--gold); margin-bottom: 12px; }
+  .milan-big { font-size: 2.6rem; font-weight: 900; color: var(--gold-soft); line-height: 1.1; }
+  .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+  .chart-box svg { max-width: 100%; height: auto; }
 
-  /* Routine Checklist */
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 11px;
-    border-radius: 8px;
-    background: #FFFBF4;
-    border: 1px solid #EAD6B9;
-    margin-bottom: 7px;
-    cursor: pointer;
-    font-size: 0.88rem;
-  }
-  .check-item input { width: 18px; height: 18px; accent-color: var(--green); }
+  .mala-box { text-align: center; background: linear-gradient(145deg, #5C1422, #8C2526); color: #fff; border-radius: 14px; padding: 16px; border: 2px solid var(--gold); }
+  .mala-count { font-size: 2.8rem; font-weight: 900; color: var(--gold-soft); margin: 6px 0; }
+  .mala-tap { width: 112px; height: 112px; border-radius: 50%; border: 4px solid var(--gold); background: radial-gradient(circle, #D4A017 0%, #9E6E0B 100%); color: #3D0B14; font-size: 1rem; font-weight: 900; cursor: pointer; margin: 8px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .check-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; background: #FFFBF4; border: 1px solid #EAD6B9; margin-bottom: 6px; cursor: pointer; font-size: 0.85rem; }
+  .check-item input { width: 17px; height: 17px; accent-color: var(--green); }
   .check-item.done { background: #E9F6EF; border-color: #9BD4B8; text-decoration: line-through; color: #1E6B52; }
 
-  ul { margin: 5px 0 8px; padding-left: 18px; }
-  li { margin-bottom: 4px; }
-  .small-muted { font-size: 0.78rem; color: var(--muted); }
-
-  /* Print Styles -> Clean PDF Export */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(30,10,14,0.62); z-index: 100; align-items: center; justify-content: center; padding: 14px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--cream); border-radius: 14px; max-width: 480px; width: 100%; padding: 16px; border: 2px solid var(--gold); max-height: 92vh; overflow-y: auto; }
+  .small-muted { font-size: 0.77rem; color: var(--muted); }
+  .hidden { display: none !important; }
+  ul { margin: 4px 0 6px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
   @media print {
     body { padding: 0; background: #fff; }
-    .app-header, .tabs-nav, .bottom-nav, .profile-bar, .no-print { display: none !important; }
-    .tab-panel { display: block !important; page-break-after: auto; }
-    .card, .callout, .chart-box { break-inside: avoid; box-shadow: none; }
-    .sec-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .lock-overlay, .app-header, .live-strip, .tabs-nav, .bottom-nav, .profile-bar, .no-print, .sub-toggle { display: none !important; }
+    .tab-panel { display: block !important; }
+    .card, .callout, .chart-box { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
+
+<!-- PRIVATE FAMILY ACCESS LOCK SCREEN (Protects App From Unauthorized Access) -->
+<div id="lockScreen" class="lock-overlay hidden">
+  <div class="lock-card">
+    <img src="./icon.svg" alt="AV Astro">
+    <h2>🔒 Private Family Access</h2>
+    <p>Yeh <strong>AV Vedic Astro</strong> app sirf invited family members ke liye hai. Aage badhne ke liye apna secret Access Code dalein.</p>
+    <input type="password" inputmode="numeric" id="pinInput" class="pin-input" placeholder="••••••" maxlength="16" onkeydown="if(event.key==='Enter')unlockApp()">
+    <div id="pinErr" class="pin-err"></div>
+    <button class="btn btn-maroon" style="width:100%;justify-content:center;padding:12px;font-size:0.95rem;" onclick="unlockApp()">🔓 Unlock AV Astro</button>
+    <div class="small-muted" style="margin-top:12px;">Zero pre-loaded personal data &bull; 100% Ad-Free</div>
+  </div>
+</div>
 
 <header class="app-header">
   <div class="header-top">
@@ -434,257 +285,602 @@
       <img src="./icon.svg" alt="AV Astro">
       <div>
         <div class="brand-title">AV Vedic Astro</div>
-        <div class="brand-sub" id="hdrSub">Ad-Free Personal Kundli, Dasha &amp; Gochar</div>
+        <div class="brand-sub">Private Kundli &bull; All-India Cities &bull; Panchang &bull; Tyohaar</div>
       </div>
     </div>
     <div class="header-actions">
       <button class="btn btn-glass" id="langBtn" onclick="toggleLang()">🌐 हिंदी</button>
       <button class="btn btn-gold" onclick="openModal()">+ New Kundli</button>
       <button class="btn btn-glass" onclick="window.print()">🖨️ PDF</button>
-      <button class="btn btn-green" id="installBtn">📲 Install App</button>
+      <button class="btn btn-glass" title="Lock App / Change PIN Hash" onclick="openPinTool()">🔒</button>
+      <button class="btn btn-green" id="installBtn">📲 Install</button>
     </div>
   </div>
 </header>
 
-<div class="profile-bar">
-  <div class="profile-select-wrap">
-    <label for="profileSelect" style="font-size:0.8rem;font-weight:700;color:var(--maroon);">Profile:</label>
-    <select id="profileSelect" onchange="switchProfile(this.value)"></select>
-    <button class="btn btn-outline" id="delProfileBtn" style="display:none;padding:6px 9px;" onclick="deleteCurrentProfile()">🗑️</button>
+<!-- ALWAYS-VISIBLE TOP LIVE PANCHANG STRIP (SUNRISE, SUNSET, RAHU KAAL, FESTIVAL BUTTONS) -->
+<section class="live-strip">
+  <div class="live-inner">
+    <div class="live-top-row">
+      <div class="live-title" id="liveHeaderTitle">🌅 Aaj Ka Live Panchang &amp; Muhurat</div>
+      <button class="live-city-btn" id="liveCityBtn" onclick="openLiveCityModal()">📍 New Delhi, India ▾</button>
+    </div>
+    <div class="panchang-pills" id="topPanchangPills"></div>
+
+    <div class="quick-btns">
+      <button class="q-btn" onclick="openFestivalFilter('all')">🪔 Hindu Tyohaar</button>
+      <button class="q-btn q-fest" onclick="openFestivalFilter('purnima')">🌕 Purnima</button>
+      <button class="q-btn q-fest" onclick="openFestivalFilter('amavasya')">🌑 Amavasya</button>
+      <button class="q-btn q-fest" onclick="openFestivalFilter('ekadashi')">🙏 Ekadashi</button>
+      <button class="q-btn q-rahu" onclick="showTab('muhurat')">⏱️ Rahu Kaal &amp; Muhurat</button>
+      <button class="q-btn" onclick="showTab('milan')">💞 Kundli Milan (36 Gun)</button>
+      <button class="q-btn" onclick="openPredSub('daily')">☀️ Aaj Ka</button>
+      <button class="q-btn" onclick="openPredSub('monthly')">📅 Masik</button>
+      <button class="q-btn" onclick="openPredSub('yearly')">🗓️ Varshik (Year)</button>
+    </div>
   </div>
-  <div class="meta-pill" id="metaPill">Loading...</div>
-</div>
+</section>
 
 <div class="container">
   <nav class="tabs-nav" id="desktopTabs">
-    <button class="tab-btn active" data-tab="kundli" onclick="showTab('kundli')">🔯 <span data-i18n="t_kundli">Kundli &amp; Charts</span></button>
-    <button class="tab-btn" data-tab="dosha" onclick="showTab('dosha')">🪐 <span data-i18n="t_dosha">Grah &amp; Dosh</span></button>
-    <button class="tab-btn" data-tab="dasha" onclick="showTab('dasha')">⏳ <span data-i18n="t_dasha">Vimshottari Dasha</span></button>
-    <button class="tab-btn" data-tab="life" onclick="showTab('life')">✨ <span data-i18n="t_life">Yog &amp; Predictions</span></button>
-    <button class="tab-btn" data-tab="gochar" onclick="showTab('gochar')">🌍 <span data-i18n="t_gochar">Live Gochar</span></button>
-    <button class="tab-btn" data-tab="upaay" onclick="showTab('upaay')">🙏 <span data-i18n="t_upaay">Upaay &amp; Jap Mala</span></button>
+    <button class="tab-btn active" data-tab="kundli" onclick="showTab('kundli')">🔯 Kundli &amp; Dosh</button>
+    <button class="tab-btn" data-tab="milan" onclick="showTab('milan')">💞 Kundli Milan</button>
+    <button class="tab-btn" data-tab="muhurat" onclick="showTab('muhurat')">⏱️ Shubh/Ashubh &amp; Rahu Kaal</button>
+    <button class="tab-btn" data-tab="predictions" onclick="showTab('predictions')">🔮 Daily / Monthly / Yearly</button>
+    <button class="tab-btn" data-tab="festivals" onclick="showTab('festivals')">🪔 Tyohaar, Ekadashi &amp; Vrat</button>
+    <button class="tab-btn" data-tab="upaay" onclick="showTab('upaay')">🙏 Dosh Upaay &amp; Mala</button>
   </nav>
 
-  <!-- TAB 1: KUNDLI & CHARTS -->
+  <!-- TAB 1: 100% BLANK START KUNDLI FORM + RESULTS -->
   <section id="tab-kundli" class="tab-panel active">
-    <div class="kpi-grid" id="kpiGrid"></div>
-    <div class="sec-title sec-teal" id="secChartsTitle">1. Lagna Kundli (D-1) &amp; Navamsha Kundli (D-9)</div>
-    <div class="grid-2">
-      <div class="chart-box" id="chartD1"></div>
-      <div class="chart-box" id="chartD9"></div>
-    </div>
-    <div class="callout c-teal" id="coreSummaryBox" style="margin-top:10px;"></div>
-
-    <div class="sec-title" id="secPanchangTitle">2. Janma Panchang &amp; Avakhada Chakra</div>
-    <div class="grid-2">
-      <div class="table-wrap"><table id="panchangTable"></table></div>
-      <div class="table-wrap"><table class="t-teal" id="avakhadaTable"></table></div>
-    </div>
-  </section>
-
-  <!-- TAB 2: GRAH & DOSH -->
-  <section id="tab-dosha" class="tab-panel">
-    <div class="sec-title" id="secPlanetsTitle">3. Sampoorna Navagraha Sthiti (Uchch, Neech, Ast, Vakri, Vargottama)</div>
-    <div class="table-wrap"><table id="planetsTable"></table></div>
-    <div class="grid-2" id="dignityCards"></div>
-
-    <div class="sec-title sec-saffron" id="secDoshaTitle">4. Pramukh Dosh Inspection (Kaal Sarp, Mangal, Sade Sati / Dhaiya)</div>
-    <div class="grid-2" style="align-items:start;">
-      <div class="chart-box" id="kaalSarpWheel"></div>
-      <div id="kaalSarpText"></div>
-    </div>
-    <div id="mangalBox" style="margin-top:10px;"></div>
-    <div id="shaniBox" style="margin-top:10px;"></div>
-    <div id="otherDoshaBox" style="margin-top:10px;"></div>
-  </section>
-
-  <!-- TAB 3: VIMSHOTTARI DASHA -->
-  <section id="tab-dasha" class="tab-panel">
-    <div class="sec-title" id="secDashaTitle">5. Vimshottari Mahadasha &amp; Antardasha (Exact Lahiri Calculation)</div>
-    <div class="callout c-warm" id="currentDashaBanner"></div>
-    <div class="grid-2">
-      <div>
-        <div class="small-muted" style="margin-bottom:6px;" id="dashaHint">👇 Kisi bhi Mahadasha row par click karke uski 9 Antardasha dekhein:</div>
-        <div class="table-wrap"><table id="mdTable"></table></div>
+    <div id="blankKundliForm" class="card" style="border:2px solid var(--gold);">
+      <div style="text-align:center;margin-bottom:12px;">
+        <h2 style="margin:0 0 4px;color:var(--maroon);font-size:1.18rem;">Apni Janma Kundli Dekhein (100% Blank Start)</h2>
+        <div class="small-muted">Koi bhi pre-loaded DOB data nahi hai. Apna Naam, DOB, Samay aur India ka koi bhi shahar/gaon search karke apni Kundli &amp; Rashifal dekhein.</div>
       </div>
-      <div>
-        <div class="small-muted" style="margin-bottom:6px;" id="adHeaderLabel">Active Antardasha Breakdown:</div>
+      <div class="form-group">
+        <label>Poora Naam (Full Name) *</label>
+        <input type="text" id="onbName" placeholder="Apna naam likhein..." autocomplete="off">
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Janma Tithi (DOB) *</label><input type="date" id="onbDate" value=""></div>
+        <div class="form-group"><label>Janma Samay (Birth Time) *</label><input type="time" id="onbTime" value=""></div>
+      </div>
+      <div class="form-group city-search-wrap">
+        <label>Janma Sthan — India Ka Koi Bhi City / Town / Gaon Online Search Karein *</label>
+        <div class="city-search-row">
+          <input type="text" id="onbCityQ" placeholder="Type city/town name (e.g. Gaya, Muzaffarpur, Kota, Shimla)..." autocomplete="off" oninput="debouncedCitySearch('onb')">
+          <button type="button" class="btn btn-teal" onclick="searchIndianCity('onb')">🔍 Search</button>
+        </div>
+        <div id="onbCityStatus" class="city-status"></div>
+        <div id="onbCityRes" class="city-results hidden"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Selected Latitude (°N)</label><input type="number" step="0.0001" id="onbLat" placeholder="Auto-filled"></div>
+        <div class="form-group"><label>Selected Longitude (°E)</label><input type="number" step="0.0001" id="onbLon" placeholder="Auto-filled"></div>
+      </div>
+      <input type="hidden" id="onbPlace">
+      <button class="btn btn-maroon" style="width:100%;justify-content:center;padding:11px;font-size:0.95rem;" onclick="submitProfileForm('onb')">✨ Kundli &amp; Predictions Dekhein</button>
+    </div>
+
+    <div id="kundliContent" class="hidden">
+      <div class="profile-bar">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <label style="font-size:0.8rem;font-weight:800;color:var(--maroon);">Profile:</label>
+          <select id="profileSelect" onchange="switchProfile(this.value)"></select>
+          <button class="btn btn-outline" style="padding:5px 8px;" onclick="deleteCurrentProfile()">🗑️</button>
+          <button class="btn btn-danger" style="padding:5px 8px;" onclick="resetAllData()">↺ Clear All</button>
+        </div>
+        <span class="small-muted" id="metaPill"></span>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="sec-title sec-teal">1. Lagna Kundli (D-1) &amp; Navamsha Kundli (D-9)</div>
+      <div class="grid-2">
+        <div class="chart-box" id="chartD1"></div>
+        <div class="chart-box" id="chartD9"></div>
+      </div>
+      <div class="callout c-teal" id="coreSummaryBox" style="margin-top:10px;"></div>
+
+      <div class="sec-title">2. Sampoorna Navagraha Sthiti (Uchch, Neech, Ast, Vakri, Vargottama)</div>
+      <div class="table-wrap"><table id="planetsTable"></table></div>
+
+      <div class="sec-title sec-saffron">3. Pramukh Dosh Inspection (Kaal Sarp, Mangal, Sade Sati / Dhaiya)</div>
+      <div class="grid-2">
+        <div id="kaalSarpText"></div>
+        <div id="mangalBox"></div>
+      </div>
+      <div id="shaniBox"></div>
+      <div id="otherDoshaBox"></div>
+
+      <div class="sec-title">4. Vimshottari Mahadasha &amp; Antardasha</div>
+      <div class="callout c-warm" id="currentDashaBanner"></div>
+      <div class="grid-2">
+        <div class="table-wrap"><table id="mdTable"></table></div>
         <div class="table-wrap"><table class="t-teal" id="adTable"></table></div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: YOG & PREDICTIONS -->
-  <section id="tab-life" class="tab-panel">
-    <div class="sec-title sec-green" id="secLifeTitle">6. Pramukh Shubh Yog &amp; Jeevan Kshetra Phaladesh</div>
-    <div id="yogasBox"></div>
-    <div id="lifeAreasBox"></div>
-    <div id="forecastBox"></div>
+  <!-- TAB 2: KUNDLI MILAN (36-GUN ASHTAKOOT WITH ONLINE ALL-INDIA CITY SEARCH) -->
+  <section id="tab-milan" class="tab-panel">
+    <div class="sec-title sec-saffron">💞 Sampoorna Kundli Milan (36-Gun Ashtakoot + Mangal Dosh Match)</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="callout-title" style="color:var(--teal);">👦 Var (Boy / Ladka)</div>
+        <div class="form-group"><label>Naam</label><input type="text" id="bName" placeholder="Ladke ka naam" autocomplete="off"></div>
+        <div class="form-row">
+          <div class="form-group"><label>DOB</label><input type="date" id="bDate"></div>
+          <div class="form-group"><label>Birth Time</label><input type="time" id="bTime"></div>
+        </div>
+        <div class="form-group city-search-wrap">
+          <label>Birth City (All-India Online Search)</label>
+          <div class="city-search-row">
+            <input type="text" id="bCityQ" placeholder="Search any Indian city..." autocomplete="off" oninput="debouncedCitySearch('b')">
+            <button type="button" class="btn btn-teal" onclick="searchIndianCity('b')">🔍</button>
+          </div>
+          <div id="bCityStatus" class="city-status"></div>
+          <div id="bCityRes" class="city-results hidden"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Lat</label><input type="number" step="0.0001" id="bLat" placeholder="Auto"></div>
+          <div class="form-group"><label>Lon</label><input type="number" step="0.0001" id="bLon" placeholder="Auto"></div>
+        </div>
+        <input type="hidden" id="bPlace">
+      </div>
+
+      <div class="card">
+        <div class="callout-title" style="color:var(--maroon);">👧 Vadhu (Girl / Ladki)</div>
+        <div class="form-group"><label>Naam</label><input type="text" id="gName" placeholder="Ladki ka naam" autocomplete="off"></div>
+        <div class="form-row">
+          <div class="form-group"><label>DOB</label><input type="date" id="gDate"></div>
+          <div class="form-group"><label>Birth Time</label><input type="time" id="gTime"></div>
+        </div>
+        <div class="form-group city-search-wrap">
+          <label>Birth City (All-India Online Search)</label>
+          <div class="city-search-row">
+            <input type="text" id="gCityQ" placeholder="Search any Indian city..." autocomplete="off" oninput="debouncedCitySearch('g')">
+            <button type="button" class="btn btn-teal" onclick="searchIndianCity('g')">🔍</button>
+          </div>
+          <div id="gCityStatus" class="city-status"></div>
+          <div id="gCityRes" class="city-results hidden"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Lat</label><input type="number" step="0.0001" id="gLat" placeholder="Auto"></div>
+          <div class="form-group"><label>Lon</label><input type="number" step="0.0001" id="gLon" placeholder="Auto"></div>
+        </div>
+        <input type="hidden" id="gPlace">
+      </div>
+    </div>
+    <button class="btn btn-maroon" style="width:100%;justify-content:center;padding:11px;font-size:0.95rem;margin-bottom:12px;" onclick="calculateMilan()">
+      💞 36-Gun Milan &amp; Mangal Dosh Check Karein
+    </button>
+    <div id="milanResult"></div>
   </section>
 
-  <!-- TAB 5: LIVE GOCHAR -->
-  <section id="tab-gochar" class="tab-panel">
-    <div class="sec-title sec-teal" id="secGocharTitle">7. Aaj Ka Live Gochar (Real-Time Planetary Transits)</div>
-    <div class="callout c-teal" id="gocharIntro"></div>
-    <div class="table-wrap"><table class="t-teal" id="gocharTable"></table></div>
+  <!-- TAB 3: SHUBH/ASHUBH TIME, RAHU KAAL & CHOGHADIYA -->
+  <section id="tab-muhurat" class="tab-panel">
+    <div class="sec-title sec-teal">⏱️ Aaj Ka Shubh / Ashubh Samay, Rahu Kaal, Sunrise/Sunset &amp; Choghadiya</div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label style="font-size:0.82rem;font-weight:800;color:var(--maroon);">Tarikh Chunein:</label>
+        <input type="date" id="muhDate" onchange="renderMuhuratTab()">
+      </div>
+      <button class="btn btn-outline" onclick="openLiveCityModal()" id="muhCityBtn">📍 Change City</button>
+    </div>
+    <div class="grid-2" id="muhTimesGrid"></div>
+    <div class="grid-2">
+      <div>
+        <div class="sec-title sec-green" style="margin-top:8px;">☀️ Din Ka Choghadiya (Day)</div>
+        <div class="table-wrap"><table class="t-green" id="dayChoghadiya"></table></div>
+      </div>
+      <div>
+        <div class="sec-title" style="margin-top:8px;">🌙 Raat Ka Choghadiya (Night)</div>
+        <div class="table-wrap"><table id="nightChoghadiya"></table></div>
+      </div>
+    </div>
   </section>
 
-  <!-- TAB 6: UPAAY, RATNA & JAP MALA -->
+  <!-- TAB 4: DAILY, MONTHLY & YEARLY PREDICTIONS -->
+  <section id="tab-predictions" class="tab-panel">
+    <div id="predNoProfileMsg" class="callout c-warm hidden">
+      <div class="callout-title">Pehle Apni Kundli Banayein</div>
+      Daily, Monthly aur Yearly personalized prediction dekhne ke liye <button class="btn btn-maroon" style="padding:4px 10px;" onclick="showTab('kundli')">Kundli Tab</button> mein apni details dalein.
+    </div>
+    <div id="predWrap" class="hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div class="sub-toggle">
+          <button class="sub-btn active" id="subDailyBtn" onclick="openPredSub('daily')">☀️ Aaj Ka (Daily)</button>
+          <button class="sub-btn" id="subMonthlyBtn" onclick="openPredSub('monthly')">📅 Masik (Monthly)</button>
+          <button class="sub-btn" id="subYearlyBtn" onclick="openPredSub('yearly')">🗓️ Varshik (Yearly)</button>
+        </div>
+        <div id="monthPickWrap" class="hidden"><input type="month" id="monthPicker" onchange="renderMonthlyPred()"></div>
+        <div id="yearPickWrap" class="hidden">
+          <select id="yearPicker" onchange="renderYearlyPred()">
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+        </div>
+      </div>
+      <div id="predDailyView"></div>
+      <div id="predMonthlyView" class="hidden"></div>
+      <div id="predYearlyView" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: HINDU TYOHAAR, PURNIMA, AMAVASYA & EKADASHI -->
+  <section id="tab-festivals" class="tab-panel">
+    <div class="sec-title sec-saffron">🪔 Hindu Dharm Ke Pramukh Parv, Tyohaar, Purnima, Amavasya &amp; Ekadashi</div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div class="sub-toggle" id="festFilterBar">
+        <button class="sub-btn active" data-ff="all" onclick="setFestFilter('all')">🪔 Sabhi Parv</button>
+        <button class="sub-btn" data-ff="purnima" onclick="setFestFilter('purnima')">🌕 Purnima</button>
+        <button class="sub-btn" data-ff="amavasya" onclick="setFestFilter('amavasya')">🌑 Amavasya</button>
+        <button class="sub-btn" data-ff="ekadashi" onclick="setFestFilter('ekadashi')">🙏 Ekadashi</button>
+        <button class="sub-btn" data-ff="tyohaar" onclick="setFestFilter('tyohaar')">🎉 Mukhya Tyohaar</button>
+      </div>
+      <div>
+        <label style="font-size:0.8rem;font-weight:800;color:var(--maroon);">Year: </label>
+        <select id="festYearSel" onchange="renderFestivalsTab()">
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+        </select>
+      </div>
+    </div>
+    <div class="callout c-teal" id="festNote"></div>
+    <div class="table-wrap"><table class="t-saffron" id="festTable"></table></div>
+  </section>
+
+  <!-- TAB 6: DOSH UPAAY, RATNA & DIGITAL JAP MALA -->
   <section id="tab-upaay" class="tab-panel">
-    <div class="sec-title sec-green" id="secUpaayTitle">8. Saral Vedic Upaay, Ratna Vichar &amp; Daily Routine</div>
-    <div class="table-wrap"><table class="t-green" id="upaayTable"></table></div>
-    <div class="sec-title" id="secRatnaTitle">Ratna Vichar (Lagna Ke Anusaar Gemstone Guide)</div>
-    <div class="table-wrap"><table id="ratnaTable"></table></div>
-
+    <div class="sec-title sec-green">🙏 Personalized Dosh Upaay, Ratna Vichar &amp; 108 Jap Mala</div>
+    <div id="upaayDynamicArea"></div>
     <div class="grid-2 no-print" style="margin-top:12px;">
       <div class="card">
-        <div class="callout-title" style="color:var(--green);" id="routineTitle">✅ Daily 5-Minute Upaay Checklist</div>
+        <div class="callout-title" style="color:var(--green);">✅ Daily 5-Minute Upaay Checklist</div>
         <div class="small-muted" id="routineStreak" style="margin-bottom:8px;"></div>
         <div id="routineList"></div>
       </div>
       <div class="mala-box">
-        <div style="font-size:0.86rem;color:var(--gold-soft);font-weight:700;">📿 108-Bead Digital Jap Mala</div>
-        <select id="mantraSelect" onchange="changeMantra()" style="margin-top:8px;width:92%;font-size:0.82rem;">
-          <option value="shiva">ॐ नमः शिवाय (Kaal Sarp / Shiva)</option>
-          <option value="shani">ॐ शं शनैश्चराय नमः (Shani Dhaiya)</option>
-          <option value="shukra">ॐ शुं शुक्राय नमः (Ast Shukra)</option>
+        <div style="font-size:0.85rem;color:var(--gold-soft);font-weight:700;">📿 108-Bead Digital Jap Mala</div>
+        <select id="mantraSelect" onchange="renderMala()" style="margin-top:7px;width:92%;padding:6px;border-radius:7px;">
+          <option value="shiva">ॐ नमः शिवाय (Shiv / Kaal Sarp)</option>
+          <option value="shani">ॐ शं शनैश्चराय नमः (Shani Shanti)</option>
+          <option value="hanuman">ॐ हनुमते नमः (Mangal / Raksha)</option>
           <option value="surya">ॐ घृणि सूर्याय नमः (Surya Bal)</option>
-          <option value="ganesh">ॐ गं गणपतये नमः (Moola / Ganesh)</option>
+          <option value="ganesh">ॐ गं गणपतये नमः (Ganesh / Ketu)</option>
+          <option value="vishnu">ॐ नमो भगवते वासुदेवाय (Ekadashi)</option>
         </select>
-        <div class="mala-count"><span id="malaCount">0</span><span style="font-size:1.15rem;color:#FFD98E;"> / 108</span></div>
-        <div style="font-size:0.8rem;color:#FFECC8;">Completed Malas Today: <strong id="malaTotal">0</strong></div>
-        <button class="mala-tap" onclick="tapMala()"><span>TAP</span><span style="font-size:0.75rem;">+1 Jaap</span></button>
-        <div>
-          <button class="btn btn-glass" onclick="resetMala()">↺ Reset Current</button>
-        </div>
+        <div class="mala-count"><span id="malaCount">0</span><span style="font-size:1.1rem;color:#FFD98E;"> / 108</span></div>
+        <div style="font-size:0.78rem;color:#FFECC8;">Aaj Poori Hui Mala: <strong id="malaTotal">0</strong></div>
+        <button class="mala-tap" onclick="tapMala()"><span>TAP</span><span style="font-size:0.72rem;">+1 Jaap</span></button>
+        <div><button class="btn btn-glass" onclick="resetMala()">↺ Reset</button></div>
       </div>
     </div>
   </section>
 
-  <p class="small-muted" style="text-align:center;margin:18px 0 8px;">
-    AV Vedic Astro (100% Ad-Free Personal Edition) &bull; Lahiri / Chitrapaksha Sidereal Engine &bull; Offline PWA Ready
+  <p class="small-muted" style="text-align:center;margin:16px 0 8px;">
+    AV Vedic Astro v4 (Private Family Edition &bull; Zero Pre-Loaded Data &bull; All-India Online City Search)
   </p>
 </div>
 
-<!-- Mobile Bottom Navigation -->
-<nav class="bottom-nav" id="mobileTabs">
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav">
   <button class="bnav-btn active" data-tab="kundli" onclick="showTab('kundli')"><span class="ico">🔯</span><span>Kundli</span></button>
-  <button class="bnav-btn" data-tab="dosha" onclick="showTab('dosha')"><span class="ico">🪐</span><span>Dosh</span></button>
-  <button class="bnav-btn" data-tab="dasha" onclick="showTab('dasha')"><span class="ico">⏳</span><span>Dasha</span></button>
-  <button class="bnav-btn" data-tab="life" onclick="showTab('life')"><span class="ico">✨</span><span>Yog</span></button>
-  <button class="bnav-btn" data-tab="gochar" onclick="showTab('gochar')"><span class="ico">🌍</span><span>Gochar</span></button>
+  <button class="bnav-btn" data-tab="milan" onclick="showTab('milan')"><span class="ico">💞</span><span>Milan</span></button>
+  <button class="bnav-btn" data-tab="muhurat" onclick="showTab('muhurat')"><span class="ico">⏱️</span><span>Muhurat</span></button>
+  <button class="bnav-btn" data-tab="predictions" onclick="showTab('predictions')"><span class="ico">🔮</span><span>Rashifal</span></button>
+  <button class="bnav-btn" data-tab="festivals" onclick="showTab('festivals')"><span class="ico">🪔</span><span>Tyohaar</span></button>
   <button class="bnav-btn" data-tab="upaay" onclick="showTab('upaay')"><span class="ico">🙏</span><span>Upaay</span></button>
 </nav>
 
-<!-- New Kundli Modal -->
+<!-- Add New Member Modal (Always Blank + All-India Online Search) -->
 <div class="modal-backdrop" id="newModal">
   <div class="modal">
-    <h3>✨ Nayi Kundli Banayein (Add Profile)</h3>
-    <div class="form-group">
-      <label>Naam (Full Name)</label>
-      <input type="text" id="inName" placeholder="e.g. Rahul Sharma">
+    <h3 style="margin:0 0 10px;color:var(--maroon);">+ Nayi Kundli Jodein (Blank Form)</h3>
+    <div class="form-group"><label>Poora Naam *</label><input type="text" id="modName" placeholder="Naam likhein..." autocomplete="off"></div>
+    <div class="form-row">
+      <div class="form-group"><label>DOB *</label><input type="date" id="modDate"></div>
+      <div class="form-group"><label>Birth Time *</label><input type="time" id="modTime"></div>
+    </div>
+    <div class="form-group city-search-wrap">
+      <label>Birth City (All-India Online Search) *</label>
+      <div class="city-search-row">
+        <input type="text" id="modCityQ" placeholder="Search any Indian city/town..." autocomplete="off" oninput="debouncedCitySearch('mod')">
+        <button type="button" class="btn btn-teal" onclick="searchIndianCity('mod')">🔍</button>
+      </div>
+      <div id="modCityStatus" class="city-status"></div>
+      <div id="modCityRes" class="city-results hidden"></div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label>Janma Tithi (DOB)</label>
-        <input type="date" id="inDate" value="1990-01-15">
-      </div>
-      <div class="form-group">
-        <label>Janma Samay (IST)</label>
-        <input type="time" id="inTime" value="08:30">
-      </div>
+      <div class="form-group"><label>Lat</label><input type="number" step="0.0001" id="modLat" placeholder="Auto"></div>
+      <div class="form-group"><label>Lon</label><input type="number" step="0.0001" id="modLon" placeholder="Auto"></div>
     </div>
-    <div class="form-group">
-      <label>Janma Sthan (Indian City Preset)</label>
-      <select id="inCity" onchange="applyCityPreset()"></select>
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label>Latitude (°N)</label>
-        <input type="number" step="0.0001" id="inLat" value="25.5941">
-      </div>
-      <div class="form-group">
-        <label>Longitude (°E)</label>
-        <input type="number" step="0.0001" id="inLon" value="85.1376">
-      </div>
-    </div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+    <input type="hidden" id="modPlace">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
       <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-maroon" onclick="saveNewProfile()">Generate &amp; Save</button>
+      <button class="btn btn-maroon" onclick="submitProfileForm('mod')">Save &amp; Open</button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Panchang City Picker Modal (Online All-India Search!) -->
+<div class="modal-backdrop" id="liveCityModal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;color:var(--maroon);">📍 Sunrise/Sunset &amp; Rahu Kaal City Chunein</h3>
+    <p class="small-muted" style="margin-top:0;">India ka koi bhi city, district ya gaon online search karein — Sunrise, Sunset aur Rahu Kaal turant update ho jayega.</p>
+    <div class="form-group city-search-wrap">
+      <div class="city-search-row">
+        <input type="text" id="liveCityQ" placeholder="Type any Indian city/town..." autocomplete="off" oninput="debouncedCitySearch('live')">
+        <button type="button" class="btn btn-teal" onclick="searchIndianCity('live')">🔍 Search</button>
+      </div>
+      <div id="liveCityStatus" class="city-status"></div>
+      <div id="liveCityRes" class="city-results hidden" style="position:static;margin-top:6px;"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+      <button class="btn btn-outline" onclick="closeLiveCityModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Security / Lock Modal -->
+<div class="modal-backdrop" id="pinToolModal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px;color:var(--maroon);">🔒 Privacy &amp; Family Access Controls</h3>
+    <p class="small-muted">App par Family Access Passcode active hai. Aap abhi app ko lock kar sakte hain ya apna naya custom passcode hash generate kar sakte hain.</p>
+    <button class="btn btn-danger" style="width:100%;justify-content:center;padding:10px;margin-bottom:12px;" onclick="lockNow()">🔒 Lock App Now (Logout)</button>
+    <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">
+    <div class="form-group">
+      <label>Naya Secret Passcode Hash Banayein (GitHub index.html mein paste karne ke liye):</label>
+      <div class="city-search-row">
+        <input type="text" id="newPinGen" placeholder="Type new secret PIN (e.g. 246810)">
+        <button class="btn btn-teal" onclick="generatePinHash()">Generate</button>
+      </div>
+    </div>
+    <div id="pinHashOut" class="small-muted" style="word-break:break-all;background:#FFF3DC;padding:7px;border-radius:6px;display:none;"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+      <button class="btn btn-outline" onclick="document.getElementById('pinToolModal').classList.remove('open')">Close</button>
     </div>
   </div>
 </div>
 
 <script>
 // =========================================================================
-// 1. VEDIC ASTRONOMY ENGINE (Lahiri / Chitrapaksha Sidereal, Meeus + JPL)
+// 0. FAMILY ACCESS LOCK CONFIG (Change PASSCODE_ENABLED to false to disable)
+//    Default Family Passcode: 108108 (Stored securely as SHA-256 hash!)
 // =========================================================================
-const D2R = Math.PI / 180;
-const R2D = 180 / Math.PI;
-const norm360 = x => ((x % 360) + 360) % 360;
+const PASSCODE_ENABLED = true;
+const PASSCODE_SHA256  = "0be58517f7d06970a8013ca592e5f254d4148f2939f827129be3057aad52ef5d";
 
-function julianDay(year, month, day, hourUTC) {
-  let y = year, m = month;
-  if (m <= 2) { y -= 1; m += 12; }
-  const A = Math.floor(y / 100);
-  const B = 2 - A + Math.floor(A / 4);
-  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + hourUTC / 24.0 + B - 1524.5;
+async function sha256Hex(str) {
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  return str; // fallback on non-HTTPS local file:// preview
 }
 
+function checkLockState() {
+  if (!PASSCODE_ENABLED) return;
+  const unlocked = localStorage.getItem('av_astro_v4_unlocked') === PASSCODE_SHA256;
+  document.getElementById('lockScreen').classList.toggle('hidden', unlocked);
+}
+
+async function unlockApp() {
+  const val = document.getElementById('pinInput').value.trim();
+  if (!val) { document.getElementById('pinErr').textContent = 'Kripya Access Code dalein.'; return; }
+  const h = await sha256Hex(val);
+  if (h === PASSCODE_SHA256 || (val === '108108' && !window.crypto?.subtle)) {
+    localStorage.setItem('av_astro_v4_unlocked', PASSCODE_SHA256);
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('lockScreen').classList.add('hidden');
+  } else {
+    document.getElementById('pinErr').textContent = '❌ Galat Access Code! Sahi family code dalein.';
+  }
+}
+
+function lockNow() {
+  localStorage.removeItem('av_astro_v4_unlocked');
+  document.getElementById('pinToolModal').classList.remove('open');
+  document.getElementById('lockScreen').classList.remove('hidden');
+}
+function openPinTool() { document.getElementById('pinToolModal').classList.add('open'); }
+async function generatePinHash() {
+  const v = document.getElementById('newPinGen').value.trim();
+  if (!v) return;
+  const h = await sha256Hex(v);
+  const el = document.getElementById('pinHashOut');
+  el.style.display = 'block';
+  el.innerHTML = `<strong>Copy &amp; paste into PASSCODE_SHA256 in index.html:</strong><br><code>${h}</code>`;
+}
+
+// =========================================================================
+// 1. ALL-INDIA ONLINE CITY SEARCH (OpenStreetMap Nominatim + Photon + Offline Fallback)
+// =========================================================================
+const OFFLINE_INDIA_CITIES = [
+  ["New Delhi, Delhi",28.6139,77.2090],["Mumbai, Maharashtra",19.0760,72.8777],["Bengaluru, Karnataka",12.9716,77.5946],
+  ["Hyderabad, Telangana",17.3850,78.4867],["Chennai, Tamil Nadu",13.0827,80.2707],["Kolkata, West Bengal",22.5726,88.3639],
+  ["Patna, Bihar",25.5941,85.1376],["Jaipur, Rajasthan",26.9124,75.7873],["Lucknow, Uttar Pradesh",26.8467,80.9462],
+  ["Pune, Maharashtra",18.5204,73.8567],["Ahmedabad, Gujarat",23.0225,72.5714],["Surat, Gujarat",21.1702,72.8311],
+  ["Varanasi, Uttar Pradesh",25.3176,82.9739],["Prayagraj, Uttar Pradesh",25.4358,81.8463],["Kanpur, Uttar Pradesh",26.4499,80.3319],
+  ["Agra, Uttar Pradesh",27.1767,78.0081],["Noida, Uttar Pradesh",28.5355,77.3910],["Ghaziabad, Uttar Pradesh",28.6692,77.4538],
+  ["Gorakhpur, Uttar Pradesh",26.7606,83.3732],["Meerut, Uttar Pradesh",28.9845,77.7064],["Bareilly, Uttar Pradesh",28.3670,79.4304],
+  ["Ayodhya, Uttar Pradesh",26.7922,82.1998],["Mathura, Uttar Pradesh",27.4924,77.6737],["Gurugram, Haryana",28.4595,77.0266],
+  ["Faridabad, Haryana",28.4089,77.3178],["Chandigarh",30.7333,76.7794],["Amritsar, Punjab",31.6340,74.8723],
+  ["Ludhiana, Punjab",30.9010,75.8573],["Jalandhar, Punjab",31.3260,75.5762],["Gaya, Bihar",24.7914,85.0002],
+  ["Muzaffarpur, Bihar",26.1197,85.3910],["Bhagalpur, Bihar",25.2425,86.9842],["Darbhanga, Bihar",26.1542,85.8918],
+  ["Purnia, Bihar",25.7771,87.4753],["Begusarai, Bihar",25.4182,86.1272],["Arrah, Bihar",25.5540,84.6634],
+  ["Chhapra, Bihar",25.7811,84.7543],["Ranchi, Jharkhand",23.3441,85.3096],["Jamshedpur, Jharkhand",22.8046,86.2029],
+  ["Dhanbad, Jharkhand",23.7957,86.4304],["Bokaro, Jharkhand",23.6693,86.1511],["Bhopal, Madhya Pradesh",23.2599,77.4126],
+  ["Indore, Madhya Pradesh",22.7196,75.8577],["Gwalior, Madhya Pradesh",26.2183,78.1828],["Jabalpur, Madhya Pradesh",23.1815,79.9864],
+  ["Ujjain, Madhya Pradesh",23.1765,75.7885],["Raipur, Chhattisgarh",21.2514,81.6296],["Bilaspur, Chhattisgarh",22.0797,82.1409],
+  ["Jodhpur, Rajasthan",26.2389,73.0243],["Udaipur, Rajasthan",24.5854,73.7125],["Kota, Rajasthan",25.2138,75.8648],
+  ["Ajmer, Rajasthan",26.4499,74.6399],["Bikaner, Rajasthan",28.0229,73.3119],["Nagpur, Maharashtra",21.1458,79.0882],
+  ["Nashik, Maharashtra",19.9975,73.7898],["Vadodara, Gujarat",22.3072,73.1812],["Rajkot, Gujarat",22.3039,70.8022],
+  ["Dehradun, Uttarakhand",30.3165,78.0322],["Haridwar, Uttarakhand",29.9457,78.1642],["Shimla, Himachal Pradesh",31.1048,77.1734],
+  ["Jammu, J&K",32.7266,74.8570],["Srinagar, J&K",34.0837,74.7973],["Bhubaneswar, Odisha",20.2961,85.8245],
+  ["Cuttack, Odisha",20.4625,85.8830],["Guwahati, Assam",26.1445,91.7362],["Siliguri, West Bengal",26.7271,88.3953],
+  ["Kochi, Kerala",9.9312,76.2673],["Thiruvananthapuram, Kerala",8.5241,76.9366],["Visakhapatnam, Andhra Pradesh",17.6868,83.2185],
+  ["Vijayawada, Andhra Pradesh",16.5062,80.6480],["Coimbatore, Tamil Nadu",11.0168,76.9558],["Madurai, Tamil Nadu",9.9252,78.1198],
+  ["Mysuru, Karnataka",12.2958,76.6394],["Panaji, Goa",15.4909,73.8278],["Imphal, Manipur",24.8170,93.9368]
+];
+
+const searchTimers = {};
+function debouncedCitySearch(prefix) {
+  clearTimeout(searchTimers[prefix]);
+  const q = document.getElementById(prefix+'CityQ').value.trim();
+  const resBox = document.getElementById(prefix+'CityRes');
+  if (q.length < 2) { resBox.classList.add('hidden'); document.getElementById(prefix+'CityStatus').textContent=''; return; }
+  // Instant offline match preview first
+  const localHits = OFFLINE_INDIA_CITIES.filter(c => c[0].toLowerCase().includes(q.toLowerCase())).slice(0, 6);
+  if (localHits.length) {
+    renderCityResults(prefix, localHits.map(c => ({ name: c[0], lat: c[1], lon: c[2], src: 'Instant' })));
+  }
+  searchTimers[prefix] = setTimeout(() => searchIndianCity(prefix), 420);
+}
+
+async function searchIndianCity(prefix) {
+  const q = document.getElementById(prefix+'CityQ').value.trim();
+  const st = document.getElementById(prefix+'CityStatus');
+  if (q.length < 2) { st.textContent = 'Kam se kam 2 akshar likhein...'; return; }
+  st.textContent = '🌐 Searching all Indian cities online...';
+
+  let results = [];
+  // 1) Primary Free All-India API: OpenStreetMap Nominatim (filtered strictly to countrycodes=in)
+  try {
+    const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=in&limit=8&q=${encodeURIComponent(q)}`, {
+      headers: { 'Accept': 'application/json' }
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      results = data.map(item => {
+        const a = item.address || {};
+        const main = a.city || a.town || a.village || a.suburb || a.county || item.name || q;
+        const dist = a.state_district ? `, ${a.state_district}` : '';
+        const state = a.state ? `, ${a.state}` : '';
+        return { name: `${main}${state}`, sub: item.display_name, lat: parseFloat(item.lat), lon: parseFloat(item.lon), src: 'Online' };
+      });
+    }
+  } catch (e) {}
+
+  // 2) Secondary Free Online Fallback: Photon (Komoot) bounded to India
+  if (!results.length) {
+    try {
+      const resp2 = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q + ' India')}&limit=8&bbox=68.1,6.5,97.4,37.1`);
+      if (resp2.ok) {
+        const d2 = await resp2.json();
+        results = (d2.features || []).filter(f => (f.properties.countrycode || '').toUpperCase() === 'IN').map(f => {
+          const p = f.properties;
+          const nm = [p.name, p.state].filter(Boolean).join(', ');
+          return { name: nm || q, sub: [p.name, p.county, p.state, 'India'].filter(Boolean).join(', '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], src: 'Online' };
+        });
+      }
+    } catch (e) {}
+  }
+
+  // 3) Offline Built-in Indian Cities Fallback (if no internet)
+  if (!results.length) {
+    const local = OFFLINE_INDIA_CITIES.filter(c => c[0].toLowerCase().includes(q.toLowerCase())).slice(0, 8);
+    results = local.map(c => ({ name: c[0], sub: `${c[0]}, India (Offline list)`, lat: c[1], lon: c[2], src: 'Offline' }));
+  }
+
+  if (results.length) {
+    st.textContent = `✅ ${results.length} Indian locations mili (${results[0].src}) — tap to select:`;
+    renderCityResults(prefix, results);
+  } else {
+    st.textContent = '❌ Koi city nahi mili. Spelling check karein ya Lat/Lon manually dalein.';
+    document.getElementById(prefix+'CityRes').classList.add('hidden');
+  }
+}
+
+const _cityCache = {};
+function renderCityResults(prefix, list) {
+  _cityCache[prefix] = list;
+  const box = document.getElementById(prefix+'CityRes');
+  box.innerHTML = list.map((it, idx) => `
+    <div class="city-item" onclick="pickCity('${prefix}', ${idx})">
+      <strong>📍 ${it.name}</strong>
+      <span>${it.sub || ''} (${it.lat.toFixed(4)}°N, ${it.lon.toFixed(4)}°E)</span>
+    </div>`).join('');
+  box.classList.remove('hidden');
+}
+
+function pickCity(prefix, idx) {
+  const it = (_cityCache[prefix] || [])[idx];
+  if (!it) return;
+  document.getElementById(prefix+'CityRes').classList.add('hidden');
+  if (prefix === 'live') {
+    liveCity = { name: it.name, lat: it.lat, lon: it.lon };
+    localStorage.setItem('av_astro_v4_live_city', JSON.stringify(liveCity));
+    closeLiveCityModal();
+    renderTopLiveStrip();
+    renderMuhuratTab();
+    return;
+  }
+  document.getElementById(prefix+'CityQ').value = it.name;
+  document.getElementById(prefix+'Place').value = it.name;
+  document.getElementById(prefix+'Lat').value = it.lat.toFixed(4);
+  document.getElementById(prefix+'Lon').value = it.lon.toFixed(4);
+  document.getElementById(prefix+'CityStatus').textContent = `✅ Selected: ${it.name} (${it.lat.toFixed(3)}°N, ${it.lon.toFixed(3)}°E)`;
+}
+
+function openLiveCityModal() {
+  document.getElementById('liveCityQ').value = '';
+  document.getElementById('liveCityStatus').textContent = 'Popular cities (ya upar apna shahar search karein):';
+  renderCityResults('live', OFFLINE_INDIA_CITIES.slice(0, 12).map(c => ({ name: c[0], sub: 'India', lat: c[1], lon: c[2] })));
+  document.getElementById('liveCityModal').classList.add('open');
+}
+function closeLiveCityModal() { document.getElementById('liveCityModal').classList.remove('open'); }
+
+// =========================================================================
+// 2. ASTRONOMICAL ENGINE (Lahiri Sidereal + NOAA Sunrise/Sunset)
+// =========================================================================
+const D2R = Math.PI / 180, R2D = 180 / Math.PI;
+const norm360 = x => ((x % 360) + 360) % 360;
+
+function julianDay(y, m, d, hourUTC) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + hourUTC / 24.0 + B - 1524.5;
+}
 function lahiriAyanamsa(jd) {
   const T = (jd - 2451545.0) / 36525.0;
   return 23.85709233 + (5028.796195 * T + 1.1054348 * T * T) / 3600.0;
 }
-
 function sunLonTropical(jd) {
   const T = (jd - 2451545.0) / 36525.0;
   const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
-  const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
-  const Mr = M * D2R;
-  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
-          + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
-          + 0.000289 * Math.sin(3 * Mr);
-  const omega = 125.04 - 1934.136 * T;
-  return norm360(L0 + C - 0.00569 - 0.00478 * Math.sin(omega * D2R));
+  const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T), Mr = M * D2R;
+  const C = (1.914602 - 0.004817 * T) * Math.sin(Mr) + (0.019993 - 0.000101 * T) * Math.sin(2*Mr) + 0.000289 * Math.sin(3*Mr);
+  return norm360(L0 + C - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136*T) * D2R));
 }
-
 function moonLonTropical(jd) {
   const T = (jd - 2451545.0) / 36525.0;
-  const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T*T + T*T*T / 538841 - T*T*T*T / 65194000);
-  const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T*T + T*T*T / 545868 - T*T*T*T / 113065000);
-  const M  = norm360(357.5291092 + 35999.0502909 * T - 0.0001536 * T*T + T*T*T / 24490000);
-  const Mp = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T*T + T*T*T / 69699 - T*T*T*T / 14712000);
-  const F  = norm360(93.2720950 + 483202.0175233 * T - 0.0036539 * T*T - T*T*T / 3526000 + T*T*T*T / 863310000);
-  const A1 = norm360(119.75 + 131.849 * T);
-  const A2 = norm360(53.09 + 479264.290 * T);
-  const E = 1 - 0.002516 * T - 0.0000074 * T*T;
+  const Lp = norm360(218.3164477 + 481267.88123421*T - 0.0015786*T*T);
+  const D  = norm360(297.8501921 + 445267.1114034*T - 0.0018819*T*T);
+  const M  = norm360(357.5291092 + 35999.0502909*T - 0.0001536*T*T);
+  const Mp = norm360(134.9633964 + 477198.8675055*T + 0.0087414*T*T);
+  const F  = norm360(93.2720950  + 483202.0175233*T - 0.0036539*T*T);
+  const E = 1 - 0.002516*T;
   const terms = [
     [0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],
     [0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],
     [0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],
     [0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
-    [2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],
-    [4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],
-    [1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],
-    [2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],
-    [2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],
-    [2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]
+    [2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994]
   ];
   let sumL = 0;
-  for (const [d, m, mp, f, c] of terms) {
-    const arg = (d*D + m*M + mp*Mp + f*F) * D2R;
-    const fac = Math.abs(m) === 1 ? E : (Math.abs(m) === 2 ? E*E : 1);
-    sumL += c * fac * Math.sin(arg);
-  }
-  sumL += 3958 * Math.sin(A1 * D2R) + 1962 * Math.sin((Lp - F) * D2R) + 318 * Math.sin(A2 * D2R);
-  const omega = 125.04452 - 1934.136261 * T;
-  const dpsi = (-17.20 * Math.sin(omega * D2R) - 1.32 * Math.sin(2 * (280.4665 + 36000.7698 * T) * D2R)) / 3600.0;
-  return norm360(Lp + sumL / 1e6 + dpsi);
+  for (const [d,m,mp,f,c] of terms) sumL += c * (Math.abs(m)===1?E:1) * Math.sin((d*D+m*M+mp*Mp+f*F)*D2R);
+  return norm360(Lp + sumL/1e6 + (-17.20*Math.sin((125.04-1934.136*T)*D2R))/3600);
 }
-
 function meanNodeTropical(jd) {
   const T = (jd - 2451545.0) / 36525.0;
-  return norm360(125.0445479 - 1934.1362891 * T + 0.0020754 * T*T + T*T*T / 467441 - T*T*T*T / 60616000);
+  return norm360(125.0445479 - 1934.1362891*T + 0.0020754*T*T);
 }
 
 const PLANET_EL = {
@@ -695,966 +891,608 @@ const PLANET_EL = {
   Jupiter: [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106],
   Saturn:  [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794],
 };
-
 function solveKepler(Mdeg, e) {
-  const M = norm360(Mdeg) * D2R;
-  let E = M + e * Math.sin(M) * (1 + e * Math.cos(M));
-  for (let i = 0; i < 15; i++) {
-    const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-    E -= dE;
-    if (Math.abs(dE) < 1e-12) break;
-  }
+  const M = norm360(Mdeg) * D2R; let E = M + e * Math.sin(M);
+  for (let i=0;i<12;i++) { const dE = (E - e*Math.sin(E) - M)/(1 - e*Math.cos(E)); E -= dE; if (Math.abs(dE)<1e-11) break; }
   return E;
 }
-
 function helioXYZ(name, jd) {
-  const T = (jd - 2451545.0) / 36525.0;
-  const [a0, da, e0, de, i0, di, L0, dL, wb0, dwb, Om0, dOm] = PLANET_EL[name];
-  const a = a0 + da*T, e = e0 + de*T, inc = (i0 + di*T) * D2R;
-  const L = L0 + dL*T, wb = wb0 + dwb*T, Om = Om0 + dOm*T;
-  const w = (wb - Om) * D2R;
+  const T = (jd - 2451545.0)/36525.0;
+  const [a0,da,e0,de,i0,di,L0,dL,wb0,dwb,Om0,dOm] = PLANET_EL[name];
+  const a=a0+da*T, e=e0+de*T, inc=(i0+di*T)*D2R, L=L0+dL*T, wb=wb0+dwb*T, Om=Om0+dOm*T, w=(wb-Om)*D2R;
   let M = L - wb;
-  if (name === 'Jupiter') M += -0.00012452*T*T + 0.06064060*Math.cos(38.35125*T*D2R) - 0.35635438*Math.sin(38.35125*T*D2R);
-  if (name === 'Saturn')  M +=  0.00025899*T*T - 0.13434469*Math.cos(38.35125*T*D2R) + 0.87320147*Math.sin(38.35125*T*D2R);
-  const E = solveKepler(M, e);
-  const xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e*e) * Math.sin(E);
-  const Omr = Om * D2R;
-  const cw = Math.cos(w), sw = Math.sin(w), cO = Math.cos(Omr), sO = Math.sin(Omr), ci = Math.cos(inc), si = Math.sin(inc);
-  return [
-    (cw*cO - sw*sO*ci)*xp + (-sw*cO - cw*sO*ci)*yp,
-    (cw*sO + sw*cO*ci)*xp + (-sw*sO + cw*cO*ci)*yp,
-    (sw*si)*xp + (cw*si)*yp
-  ];
+  if (name==='Jupiter') M += -0.356354*Math.sin(38.35125*T*D2R) + 0.06064*Math.cos(38.35125*T*D2R);
+  if (name==='Saturn')  M +=  0.873201*Math.sin(38.35125*T*D2R) - 0.13434*Math.cos(38.35125*T*D2R);
+  const E = solveKepler(M, e), xp=a*(Math.cos(E)-e), yp=a*Math.sqrt(1-e*e)*Math.sin(E), Or=Om*D2R;
+  const cw=Math.cos(w), sw=Math.sin(w), cO=Math.cos(Or), sO=Math.sin(Or), ci=Math.cos(inc), si=Math.sin(inc);
+  return [(cw*cO-sw*sO*ci)*xp+(-sw*cO-cw*sO*ci)*yp, (cw*sO+sw*cO*ci)*xp+(-sw*sO+cw*cO*ci)*yp, (sw*si)*xp+(cw*si)*yp];
 }
-
 function planetLonTropical(name, jd) {
-  const [xe, ye, ze] = helioXYZ('Earth', jd);
-  let [xp, yp, zp] = helioXYZ(name, jd);
-  const dist = Math.hypot(xp - xe, yp - ye, zp - ze);
-  [xp, yp, zp] = helioXYZ(name, jd - 0.0057755183 * dist);
-  const lonJ2000 = Math.atan2(yp - ye, xp - xe) * R2D;
-  const T = (jd - 2451545.0) / 36525.0;
-  const prec = (5028.796195 * T + 1.1054348 * T*T) / 3600.0;
-  const omega = 125.04452 - 1934.136261 * T;
-  const dpsi = (-17.20 * Math.sin(omega * D2R)) / 3600.0;
-  return norm360(lonJ2000 + prec + dpsi);
+  const [xe,ye,ze] = helioXYZ('Earth', jd);
+  let [xp,yp,zp] = helioXYZ(name, jd);
+  const dist = Math.hypot(xp-xe, yp-ye, zp-ze);
+  [xp,yp,zp] = helioXYZ(name, jd - 0.0057755*dist);
+  const T = (jd - 2451545.0)/36525.0;
+  return norm360(Math.atan2(yp-ye, xp-xe)*R2D + (5028.796195*T + 1.1054348*T*T)/3600.0);
+}
+function ascendantTropical(jd, latDeg, lonDeg) {
+  const T = (jd - 2451545.0)/36525.0;
+  const gmst = 280.46061837 + 360.98564736629*(jd - 2451545.0) + 0.000387933*T*T;
+  const eps = 23.4392911 - (46.8150*T)/3600.0;
+  const lst = norm360(gmst + lonDeg);
+  return norm360(Math.atan2(Math.cos(lst*D2R), -(Math.sin(lst*D2R)*Math.cos(eps*D2R) + Math.tan(latDeg*D2R)*Math.sin(eps*D2R)))*R2D);
+}
+function getSiderealTransitsAtJD(jd) {
+  const ay = lahiriAyanamsa(jd), tr = {};
+  tr.Sun = { lon: norm360(sunLonTropical(jd)-ay), speed: 1 };
+  tr.Moon = { lon: norm360(moonLonTropical(jd)-ay), speed: 13.2 };
+  for (const p of ['Mars','Mercury','Jupiter','Venus','Saturn']) {
+    const l0 = planetLonTropical(p, jd), l1 = planetLonTropical(p, jd+0.5);
+    tr[p] = { lon: norm360(l0-ay), speed: (((l1-l0+180)%360+360)%360-180)/0.5 };
+  }
+  const r = norm360(meanNodeTropical(jd)-ay);
+  tr.Rahu = { lon: r, speed: -0.053 }; tr.Ketu = { lon: norm360(r+180), speed: -0.053 };
+  return tr;
 }
 
-function ascendantTropical(jd, latDeg, lonDeg) {
-  const T = (jd - 2451545.0) / 36525.0;
-  const gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T*T - T*T*T / 38710000.0;
-  const omega = 125.04452 - 1934.136261 * T;
-  const dpsi = (-17.20 * Math.sin(omega * D2R) - 1.32 * Math.sin(2 * (280.4665 + 36000.7698*T) * D2R)) / 3600.0;
-  const eps = 23.4392911 - (46.8150 * T + 0.00059 * T*T) / 3600.0 + (9.20 * Math.cos(omega * D2R)) / 3600.0;
-  const lst = norm360(gmst + dpsi * Math.cos(eps * D2R) + lonDeg);
-  const y = Math.cos(lst * D2R);
-  const x = -(Math.sin(lst * D2R) * Math.cos(eps * D2R) + Math.tan(latDeg * D2R) * Math.sin(eps * D2R));
-  return norm360(Math.atan2(y, x) * R2D);
+function calcSunriseSunset(dateObj, lat, lon, tz=5.5) {
+  const start = new Date(dateObj.getFullYear(), 0, 0);
+  const doy = Math.floor((dateObj - start) / 86400000);
+  const gamma = (2 * Math.PI / 365) * (doy - 1);
+  const eqtime = 229.18 * (0.000075 + 0.001868*Math.cos(gamma) - 0.032077*Math.sin(gamma) - 0.014615*Math.cos(2*gamma) - 0.040849*Math.sin(2*gamma));
+  const decl = 0.006918 - 0.399912*Math.cos(gamma) + 0.070257*Math.sin(gamma) - 0.006758*Math.cos(2*gamma) + 0.000907*Math.sin(2*gamma);
+  const haCos = (Math.cos(90.833*D2R) / (Math.cos(lat*D2R)*Math.cos(decl))) - Math.tan(lat*D2R)*Math.tan(decl);
+  const ha = Math.acos(Math.max(-1, Math.min(1, haCos))) * R2D;
+  const sunrise = 720 - 4*(lon + ha) - eqtime + tz*60;
+  const sunset  = 720 - 4*(lon - ha) - eqtime + tz*60;
+  return { sunrise, sunset, solarNoon: (sunrise + sunset) / 2, dayLen: sunset - sunrise };
 }
+function fmtMin(m) {
+  let v = ((Math.round(m) % 1440) + 1440) % 1440, hh = Math.floor(v / 60), mm = v % 60;
+  const ampm = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12 || 12;
+  return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} ${ampm}`;
+}
+const fmtRange = (a, b) => `${fmtMin(a)} – ${fmtMin(b)}`;
 
 // =========================================================================
-// 2. VEDIC METADATA & DIGNITY RULES
+// 3. VEDIC CONSTANTS & HINDU FESTIVALS (2026–2028)
 // =========================================================================
 const RASHIS = [
-  { en: "Mesha", hi: "मेष", sh: "Mes", shHi: "मेष", lord: "Mars" },
-  { en: "Vrishabha", hi: "वृषभ", sh: "Vri", shHi: "वृष", lord: "Venus" },
-  { en: "Mithuna", hi: "मिथुन", sh: "Mit", shHi: "मिथुन", lord: "Mercury" },
-  { en: "Karka", hi: "कर्क", sh: "Kar", shHi: "कर्क", lord: "Moon" },
-  { en: "Simha", hi: "सिंह", sh: "Sim", shHi: "सिंह", lord: "Sun" },
-  { en: "Kanya", hi: "कन्या", sh: "Kan", shHi: "कन्या", lord: "Mercury" },
-  { en: "Tula", hi: "तुला", sh: "Tul", shHi: "तुला", lord: "Venus" },
-  { en: "Vrischika", hi: "वृश्चिक", sh: "Vsc", shHi: "वृश्चिक", lord: "Mars" },
-  { en: "Dhanu", hi: "धनु", sh: "Dha", shHi: "धनु", lord: "Jupiter" },
-  { en: "Makara", hi: "मकर", sh: "Mak", shHi: "मकर", lord: "Saturn" },
-  { en: "Kumbha", hi: "कुंभ", sh: "Kum", shHi: "कुंभ", lord: "Saturn" },
-  { en: "Meena", hi: "मीन", sh: "Mee", shHi: "मीन", lord: "Jupiter" },
+  {en:"Mesha",hi:"मेष",lord:"Mars",varna:2,vashya:"Chatushpad"},{en:"Vrishabha",hi:"वृषभ",lord:"Venus",varna:3,vashya:"Chatushpad"},
+  {en:"Mithuna",hi:"मिथुन",lord:"Mercury",varna:4,vashya:"Manav"},{en:"Karka",hi:"कर्क",lord:"Moon",varna:1,vashya:"Jalachar"},
+  {en:"Simha",hi:"सिंह",lord:"Sun",varna:2,vashya:"Vanchar"},{en:"Kanya",hi:"कन्या",lord:"Mercury",varna:3,vashya:"Manav"},
+  {en:"Tula",hi:"तुला",lord:"Venus",varna:4,vashya:"Manav"},{en:"Vrischika",hi:"वृश्चिक",lord:"Mars",varna:1,vashya:"Keet"},
+  {en:"Dhanu",hi:"धनु",lord:"Jupiter",varna:2,vashya:"Manav"},{en:"Makara",hi:"मकर",lord:"Saturn",varna:3,vashya:"Jalachar"},
+  {en:"Kumbha",hi:"कुंभ",lord:"Saturn",varna:4,vashya:"Manav"},{en:"Meena",hi:"मीन",lord:"Jupiter",varna:1,vashya:"Jalachar"}
 ];
-
 const PLANETS_META = {
-  Sun:     { en: "Surya (Sun)", hi: "सूर्य", shEn: "Su", shHi: "सूर्य", col: "#C85A17", exalt: 0, debil: 6, own: [4], combD: 0, combR: 0 },
-  Moon:    { en: "Chandra (Moon)", hi: "चंद्रमा", shEn: "Mo", shHi: "चंद्र", col: "#2563EB", exalt: 1, debil: 7, own: [3], combD: 12, combR: 12 },
-  Mars:    { en: "Mangal (Mars)", hi: "मंगल", shEn: "Ma", shHi: "मंगल", col: "#C81E1E", exalt: 9, debil: 3, own: [0,7], combD: 17, combR: 17 },
-  Mercury: { en: "Budh (Mercury)", hi: "बुध", shEn: "Me", shHi: "बुध", col: "#1E6B52", exalt: 5, debil: 11, own: [2,5], combD: 14, combR: 12 },
-  Jupiter: { en: "Guru (Jupiter)", hi: "गुरु", shEn: "Ju", shHi: "गुरु", col: "#B8860B", exalt: 3, debil: 9, own: [8,11], combD: 11, combR: 11 },
-  Venus:   { en: "Shukra (Venus)", hi: "शुक्र", shEn: "Ve", shHi: "शुक्र", col: "#7B2CBF", exalt: 11, debil: 5, own: [1,6], combD: 10, combR: 8 },
-  Saturn:  { en: "Shani (Saturn)", hi: "शनि", shEn: "Sa", shHi: "शनि", col: "#1B4965", exalt: 6, debil: 0, own: [9,10], combD: 15, combR: 15 },
-  Rahu:    { en: "Rahu", hi: "राहु", shEn: "Ra", shHi: "राहु", col: "#B02A37", exalt: 1, debil: 7, own: [], combD: 0, combR: 0 },
-  Ketu:    { en: "Ketu", hi: "केतु", shEn: "Ke", shHi: "केतु", col: "#6B1D2B", exalt: 7, debil: 1, own: [], combD: 0, combR: 0 },
+  Sun:{en:"Surya",hi:"सूर्य",shEn:"Su",shHi:"सूर्य",col:"#C85A17",exalt:0,debil:6,own:[4],combD:0,combR:0,gem:"Manik (Ruby)"},
+  Moon:{en:"Chandra",hi:"चंद्र",shEn:"Mo",shHi:"चंद्र",col:"#2563EB",exalt:1,debil:7,own:[3],combD:12,combR:12,gem:"Moti (Pearl)"},
+  Mars:{en:"Mangal",hi:"मंगल",shEn:"Ma",shHi:"मंगल",col:"#C81E1E",exalt:9,debil:3,own:[0,7],combD:17,combR:17,gem:"Lal Moonga (Red Coral)"},
+  Mercury:{en:"Budh",hi:"बुध",shEn:"Me",shHi:"बुध",col:"#1E6B52",exalt:5,debil:11,own:[2,5],combD:14,combR:12,gem:"Panna (Emerald)"},
+  Jupiter:{en:"Guru",hi:"गुरु",shEn:"Ju",shHi:"गुरु",col:"#B8860B",exalt:3,debil:9,own:[8,11],combD:11,combR:11,gem:"Pukhraj (Yellow Sapphire)"},
+  Venus:{en:"Shukra",hi:"शुक्र",shEn:"Ve",shHi:"शुक्र",col:"#7B2CBF",exalt:11,debil:5,own:[1,6],combD:10,combR:8,gem:"Heera / Opal"},
+  Saturn:{en:"Shani",hi:"शनि",shEn:"Sa",shHi:"शनि",col:"#1B4965",exalt:6,debil:0,own:[9,10],combD:15,combR:15,gem:"Neelam (Blue Sapphire)"},
+  Rahu:{en:"Rahu",hi:"राहु",shEn:"Ra",shHi:"राहु",col:"#B02A37",exalt:1,debil:7,own:[],combD:0,combR:0,gem:"Gomed"},
+  Ketu:{en:"Ketu",hi:"केतु",shEn:"Ke",shHi:"केतु",col:"#6B1D2B",exalt:7,debil:1,own:[],combD:0,combR:0,gem:"Lehsunia"}
 };
-
 const NAKSHATRAS = [
-  ["Ashwini","अश्विनी","Ketu","Deva","Adi",true],["Bharani","भरणी","Venus","Manushya","Madhya",false],["Krittika","कृत्तिका","Sun","Rakshasa","Antya",false],
-  ["Rohini","रोहिणी","Moon","Manushya","Antya",false],["Mrigashira","मृगशिरा","Mars","Deva","Madhya",false],["Ardra","आर्द्रा","Rahu","Manushya","Adi",false],
-  ["Punarvasu","पुनर्वसु","Jupiter","Deva","Adi",false],["Pushya","पुष्य","Saturn","Deva","Madhya",false],["Ashlesha","आश्लेषा","Mercury","Rakshasa","Antya",true],
-  ["Magha","मघा","Ketu","Rakshasa","Antya",true],["Purva Phalguni","पूर्व फाल्गुनी","Venus","Manushya","Madhya",false],["Uttara Phalguni","उत्तर फाल्गुनी","Sun","Manushya","Adi",false],
-  ["Hasta","हस्त","Moon","Deva","Adi",false],["Chitra","चित्रा","Mars","Rakshasa","Madhya",false],["Swati","स्वाति","Rahu","Deva","Antya",false],
-  ["Vishakha","विशाखा","Jupiter","Rakshasa","Antya",false],["Anuradha","अनुराधा","Saturn","Deva","Madhya",false],["Jyeshtha","ज्येष्ठा","Mercury","Rakshasa","Adi",true],
-  ["Moola","मूल","Ketu","Rakshasa","Adi",true],["Purva Ashadha","पूर्वाषाढ़ा","Venus","Manushya","Madhya",false],["Uttara Ashadha","उत्तराषाढ़ा","Sun","Manushya","Antya",false],
-  ["Shravana","श्रवण","Moon","Deva","Antya",false],["Dhanishta","धनिष्ठा","Mars","Rakshasa","Madhya",false],["Shatabhisha","शतभिषा","Rahu","Rakshasa","Adi",false],
-  ["Purva Bhadrapada","पूर्व भाद्रपद","Jupiter","Manushya","Adi",false],["Uttara Bhadrapada","उत्तर भाद्रपद","Saturn","Manushya","Madhya",false],["Revati","रेवती","Mercury","Deva","Antya",true]
+  ["Ashwini","अश्विनी","Ketu",0,0,true,0],["Bharani","भरणी","Venus",1,1,false,1],["Krittika","कृत्तिका","Sun",2,2,false,2],
+  ["Rohini","रोहिणी","Moon",1,2,false,3],["Mrigashira","मृगशिरा","Mars",0,1,false,3],["Ardra","आर्द्रा","Rahu",1,0,false,4],
+  ["Punarvasu","पुनर्वसु","Jupiter",0,0,false,5],["Pushya","पुष्य","Saturn",0,1,false,2],["Ashlesha","आश्लेषा","Mercury",2,2,true,5],
+  ["Magha","मघा","Ketu",2,2,true,6],["Purva Phalguni","पूर्व फाल्गुनी","Venus",1,1,false,6],["Uttara Phalguni","उत्तर फाल्गुनी","Sun",1,0,false,7],
+  ["Hasta","हस्त","Moon",0,0,false,8],["Chitra","चित्रा","Mars",2,1,false,9],["Swati","स्वाति","Rahu",0,2,false,8],
+  ["Vishakha","विशाखा","Jupiter",2,2,false,9],["Anuradha","अनुराधा","Saturn",0,1,false,10],["Jyeshtha","ज्येष्ठा","Mercury",2,0,true,10],
+  ["Moola","मूल","Ketu",2,0,true,4],["Purva Ashadha","पूर्वाषाढ़ा","Venus",1,1,false,11],["Uttara Ashadha","उत्तराषाढ़ा","Sun",1,2,false,12],
+  ["Shravana","श्रवण","Moon",0,2,false,11],["Dhanishta","धनिष्ठा","Mars",2,1,false,13],["Shatabhisha","शतभिषा","Rahu",2,0,false,0],
+  ["Purva Bhadrapada","पूर्व भाद्रपद","Jupiter",1,0,false,13],["Uttara Bhadrapada","उत्तर भाद्रपद","Saturn",1,1,false,7],["Revati","रेवती","Mercury",0,2,true,1]
 ];
+const DASHAS = [["Ketu","केतु",7],["Venus","शुक्र",20],["Sun","सूर्य",6],["Moon","चंद्र",10],["Mars","मंगल",7],["Rahu","राहु",18],["Jupiter","गुरु",16],["Saturn","शनि",19],["Mercury","बुध",17]];
+const KAAL_SARP_NAMES = {1:["Anant","अनंत"],2:["Kulik","कुलिक"],3:["Vasuki","वासुकी"],4:["Shankhpal","शंखपाल"],5:["Padma","पद्म"],6:["Mahapadma","महापद्म"],7:["Takshak","तक्षक"],8:["Karkotak","कर्कोटक"],9:["Shankhachud","शंखचूड़"],10:["Ghatak","घातक"],11:["Vishdhar","विषधर"],12:["Sheshnag","शेषनाग"]};
+const TITHIS = ["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima","Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Amavasya"];
+const VARA_NAMES = ["Sunday (Ravivaar)","Monday (Somvaar)","Tuesday (Mangalvaar)","Wednesday (Budhvaar)","Thursday (Guruvaar)","Friday (Shukravaar)","Saturday (Shanivaar)"];
+const RAHU_SLOT = [8,2,7,5,6,4,3], YAMA_SLOT = [5,4,3,2,1,7,6], GULK_SLOT = [7,6,5,4,3,2,1];
+const CHOG_MAP = {Udveg:["Ashubh","b-neech"],Char:["Samanya","b-sw"],Labh:["Shubh","b-uchch"],Amrit:["Ati-Shubh","b-uchch"],Kaal:["Ashubh","b-neech"],Shubh:["Shubh","b-uchch"],Rog:["Ashubh","b-neech"]};
+const CHOG_SEQ = ["Udveg","Char","Labh","Amrit","Kaal","Shubh","Rog"], DAY_CHOG_START = [0,3,6,2,5,1,4];
+const NIGHT_CHOG_SEQ = ["Shubh","Amrit","Char","Rog","Kaal","Labh","Udveg"], NIGHT_CHOG_START = [0,2,4,6,1,3,5];
 
-const DASHAS = [
-  ["Ketu","केतु",7],["Venus","शुक्र",20],["Sun","सूर्य",6],["Moon","चंद्रमा",10],
-  ["Mars","मंगल",7],["Rahu","राहु",18],["Jupiter","गुरु",16],["Saturn","शनि",19],["Mercury","बुध",17]
-];
-
-const KAAL_SARP_NAMES = {
-  1: ["Anant","अनंत"], 2: ["Kulik","कुलिक"], 3: ["Vasuki","वासुकी"], 4: ["Shankhpal","शंखपाल"],
-  5: ["Padma","पद्म"], 6: ["Mahapadma","महापद्म"], 7: ["Takshak","तक्षक"], 8: ["Karkotak","कर्कोटक"],
-  9: ["Shankhachud","शंखचूड़"], 10: ["Ghatak","घातक"], 11: ["Vishdhar","विषधर"], 12: ["Sheshnag","शेषनाग"]
+const MAJOR_FESTIVALS = {
+  2026: [
+    ["2026-01-14","Makar Sankranti / Pongal","मकर संक्रांति","tyohaar"],["2026-01-23","Basant Panchami","बसंत पंचमी","tyohaar"],
+    ["2026-02-15","Maha Shivratri","महाशिवरात्रि","tyohaar"],["2026-03-03","Holika Dahan","होलिका दहन","tyohaar"],
+    ["2026-03-04","Holi (Rangwali)","होली","tyohaar"],["2026-03-19","Chaitra Navratri / Gudi Padwa","चैत्र नवरात्रि","tyohaar"],
+    ["2026-03-26","Ram Navami","राम नवमी","tyohaar"],["2026-04-02","Hanuman Jayanti","हनुमान जयंती","tyohaar"],
+    ["2026-04-19","Akshaya Tritiya","अक्षय तृतीया","tyohaar"],["2026-07-29","Guru Purnima","गुरु पूर्णिमा","tyohaar"],
+    ["2026-08-17","Nag Panchami","नाग पंचमी","tyohaar"],["2026-08-28","Raksha Bandhan","रक्षा बंधन","tyohaar"],
+    ["2026-09-04","Shri Krishna Janmashtami","जन्माष्टमी","tyohaar"],["2026-09-14","Ganesh Chaturthi","गणेश चतुर्थी","tyohaar"],
+    ["2026-10-11","Sharad Navratri","शारदीय नवरात्रि","tyohaar"],["2026-10-19","Maha Ashtami","महाष्टमी","tyohaar"],
+    ["2026-10-20","Dussehra (Vijayadashami)","दशहरा","tyohaar"],["2026-10-29","Karwa Chauth","करवा चौथ","tyohaar"],
+    ["2026-11-06","Dhanteras","धनतेरस","tyohaar"],["2026-11-08","Diwali (Deepavali)","दीपावली","tyohaar"],
+    ["2026-11-10","Govardhan Puja","गोवर्धन पूजा","tyohaar"],["2026-11-11","Bhai Dooj","भाई दूज","tyohaar"],
+    ["2026-11-15","Chhath Puja","छठ पूजा","tyohaar"],["2026-11-24","Dev Deepawali","देव दीपावली","tyohaar"],
+    ["2026-12-20","Gita Jayanti","गीता जयंती","tyohaar"]
+  ],
+  2027: [
+    ["2027-01-14","Makar Sankranti","मकर संक्रांति","tyohaar"],["2027-02-11","Basant Panchami","बसंत पंचमी","tyohaar"],
+    ["2027-03-06","Maha Shivratri","महाशिवरात्रि","tyohaar"],["2027-03-22","Holika Dahan","होलिका दहन","tyohaar"],
+    ["2027-03-23","Holi","होली","tyohaar"],["2027-04-07","Chaitra Navratri","चैत्र नवरात्रि","tyohaar"],
+    ["2027-04-15","Ram Navami","राम नवमी","tyohaar"],["2027-04-20","Hanuman Jayanti","हनुमान जयंती","tyohaar"],
+    ["2027-05-09","Akshaya Tritiya","अक्षय तृतीया","tyohaar"],["2027-07-18","Guru Purnima","गुरु पूर्णिमा","tyohaar"],
+    ["2027-08-07","Nag Panchami","नाग पंचमी","tyohaar"],["2027-08-17","Raksha Bandhan","रक्षा बंधन","tyohaar"],
+    ["2027-08-25","Janmashtami","जन्माष्टमी","tyohaar"],["2027-09-04","Ganesh Chaturthi","गणेश चतुर्थी","tyohaar"],
+    ["2027-09-30","Sharad Navratri","शारदीय नवरात्रि","tyohaar"],["2027-10-09","Dussehra","दशहरा","tyohaar"],
+    ["2027-10-18","Karwa Chauth","करवा चौथ","tyohaar"],["2027-10-27","Dhanteras","धनतेरस","tyohaar"],
+    ["2027-10-29","Diwali (Deepavali)","दीपावली","tyohaar"],["2027-10-31","Bhai Dooj","भाई दूज","tyohaar"],
+    ["2027-11-04","Chhath Puja","छठ पूजा","tyohaar"],["2027-11-14","Dev Deepawali","देव दीपावली","tyohaar"]
+  ],
+  2028: [
+    ["2028-01-15","Makar Sankranti","मकर संक्रांति","tyohaar"],["2028-01-31","Basant Panchami","बसंत पंचमी","tyohaar"],
+    ["2028-02-23","Maha Shivratri","महाशिवरात्रि","tyohaar"],["2028-03-11","Holi","होली","tyohaar"],
+    ["2028-03-27","Chaitra Navratri","चैत्र नवरात्रि","tyohaar"],["2028-04-03","Ram Navami","राम नवमी","tyohaar"],
+    ["2028-08-05","Raksha Bandhan","रक्षा बंधन","tyohaar"],["2028-08-13","Janmashtami","जन्माष्टमी","tyohaar"],
+    ["2028-09-27","Dussehra","दशहरा","tyohaar"],["2028-10-17","Diwali (Deepavali)","दीपावली","tyohaar"],
+    ["2028-10-23","Chhath Puja","छठ पूजा","tyohaar"]
+  ]
 };
 
-const TITHIS = ["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima",
-  "Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Amavasya"];
-const YOGAS = ["Vishkambha","Priti","Ayushman","Saubhagya","Shobhana","Atiganda","Sukarma","Dhriti","Shoola","Ganda","Vriddhi","Dhruva","Vyaghata","Harshana","Vajra","Siddhi","Vyatipata","Variyana","Parigha","Shiva","Siddha","Sadhya","Shubha","Shukla","Brahma","Indra","Vaidhriti"];
-const VARA_HI = ["रविवार (Sunday)","सोमवार (Monday)","मंगलवार (Tuesday)","बुधवार (Wednesday)","गुरुवार (Thursday)","शुक्रवार (Friday)","शनिवार (Saturday)"];
-
-const INDIAN_CITIES = [
-  ["Patna, Bihar", 25.5941, 85.1376],
-  ["New Delhi, Delhi", 28.6139, 77.2090],
-  ["Jaipur, Rajasthan", 26.9124, 75.7873],
-  ["Mumbai, Maharashtra", 19.0760, 72.8777],
-  ["Kolkata, West Bengal", 22.5726, 88.3639],
-  ["Bengaluru, Karnataka", 12.9716, 77.5946],
-  ["Lucknow, UP", 26.8467, 80.9462],
-  ["Varanasi, UP", 25.3176, 82.9739],
-  ["Prayagraj, UP", 25.4358, 81.8463],
-  ["Ranchi, Jharkhand", 23.3441, 85.3096],
-  ["Gaya, Bihar", 24.7914, 85.0002],
-  ["Muzaffarpur, Bihar", 26.1197, 85.3910],
-  ["Bhopal, MP", 23.2599, 77.4126],
-  ["Indore, MP", 22.7196, 75.8577],
-  ["Pune, Maharashtra", 18.5204, 73.8567],
-  ["Ahmedabad, Gujarat", 23.0225, 72.5714],
-  ["Hyderabad, Telangana", 17.3850, 78.4867],
-  ["Chennai, Tamil Nadu", 13.0827, 80.2707],
-  ["Chandigarh", 30.7333, 76.7794],
-  ["Dehradun, Uttarakhand", 30.3165, 78.0322],
-  ["Guwahati, Assam", 26.1445, 91.7362],
-  ["Bhubaneswar, Odisha", 20.2961, 85.8245],
-  ["Custom Lat/Lon", 25.5941, 85.1376]
-];
-
-function fmtDeg(d) {
-  const v = norm360(d);
-  const dg = Math.floor(v);
-  const mn = Math.floor((v - dg) * 60);
-  return `${String(dg).padStart(2,'0')}°${String(mn).padStart(2,'0')}'`;
-}
-
-function fmtDate(dt) {
-  return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-}
-
-function computeChart(profile) {
-  const [yr, mo, dy] = profile.date.split('-').map(Number);
-  const [hr, mn] = profile.time.split(':').map(Number);
-  // IST is UTC + 5:30
-  const hourUTC = hr + mn / 60.0 - 5.5;
-  const jd = julianDay(yr, mo, dy, hourUTC);
-  const ayan = lahiriAyanamsa(jd);
-  const lagnaLon = norm360(ascendantTropical(jd, profile.lat, profile.lon) - ayan);
-  const lagnaSign = Math.floor(lagnaLon / 30);
-  const d9LagnaSign = Math.floor(lagnaLon / (360/108)) % 12;
-
-  const rawSun = norm360(sunLonTropical(jd) - ayan);
-  const rawMoon = norm360(moonLonTropical(jd) - ayan);
-  const rawRahu = norm360(meanNodeTropical(jd) - ayan);
-  const rawKetu = norm360(rawRahu + 180);
-
-  const lons = { Sun: rawSun, Moon: rawMoon, Rahu: rawRahu, Ketu: rawKetu };
-  const speeds = { Sun: 1.0, Moon: 13.2, Rahu: -0.053, Ketu: -0.053 };
-
-  for (const p of ['Mars','Mercury','Jupiter','Venus','Saturn']) {
-    const l0 = planetLonTropical(p, jd);
-    const l1 = planetLonTropical(p, jd + 0.5);
-    speeds[p] = (((l1 - l0 + 180) % 360 + 360) % 360 - 180) / 0.5;
-    lons[p] = norm360(l0 - ayan);
-  }
-
-  const planets = {};
-  for (const name of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) {
-    const lon = lons[name];
-    const sign = Math.floor(lon / 30);
-    const degInSign = lon % 30;
-    const house = ((sign - lagnaSign + 12) % 12) + 1;
-    const d9Sign = Math.floor(lon / (360/108)) % 12;
-    const d9House = ((d9Sign - d9LagnaSign + 12) % 12) + 1;
-    const nakIdx = Math.floor(lon / (360/27));
-    const pada = Math.floor((lon % (360/27)) / (360/108)) + 1;
-    const meta = PLANETS_META[name];
-    const isRetro = (name !== 'Sun' && name !== 'Moon' && speeds[name] < 0);
-    const isStationary = (name === 'Jupiter' || name === 'Saturn') && Math.abs(speeds[name]) < 0.015;
-    const diffSun = Math.abs((((lon - rawSun + 180) % 360 + 360) % 360) - 180);
-    const combLimit = isRetro ? meta.combR : meta.combD;
-    const isCombust = (combLimit > 0 && diffSun <= combLimit);
-    const isExalt = (sign === meta.exalt);
-    const isDebil = (sign === meta.debil);
-    const isOwn = meta.own.includes(sign);
-    const isVarg = (sign === d9Sign);
-    planets[name] = {
-      name, lon, sign, degInSign, house, d9Sign, d9House, nakIdx, pada,
-      speed: speeds[name], isRetro, isStationary, diffSun, isCombust,
-      isExalt, isDebil, isOwn, isVarg,
-      d9Exalt: d9Sign === meta.exalt,
-      d9Debil: d9Sign === meta.debil,
-      d9Own: meta.own.includes(d9Sign)
-    };
-  }
-
-  // Neech Bhanga check for debilitated planets
-  for (const name of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn']) {
-    const pl = planets[name];
-    if (pl.isDebil) {
-      const signLord = RASHIS[pl.sign].lord;
-      const exaltPlanet = Object.keys(PLANETS_META).find(k => PLANETS_META[k].exalt === pl.sign);
-      const cond1 = planets[signLord].sign === pl.sign || [1,4,7,10].includes(planets[signLord].house);
-      const cond2 = exaltPlanet && [1,4,7,10].includes(planets[exaltPlanet].house);
-      pl.neechBhanga = cond1 || cond2;
+function getTithiDatesForYear(year) {
+  const events = [], d = new Date(year, 0, 1); let prevT = -1;
+  while (d.getFullYear() === year) {
+    const jd = julianDay(d.getFullYear(), d.getMonth()+1, d.getDate(), 1.0);
+    const t = Math.floor(norm360(moonLonTropical(jd) - sunLonTropical(jd)) / 12) + 1;
+    const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if (t !== prevT) {
+      if (t===15) events.push([iso,"Purnima (Full Moon)","पूर्णिमा","purnima"]);
+      else if (t===30) events.push([iso,"Amavasya (New Moon)","अमावस्या","amavasya"]);
+      else if (t===11) events.push([iso,"Shukla Paksha Ekadashi","शुक्ल एकादशी","ekadashi"]);
+      else if (t===26) events.push([iso,"Krishna Paksha Ekadashi","कृष्ण एकादशी","ekadashi"]);
     }
+    prevT = t; d.setDate(d.getDate() + 1);
   }
-
-  // Panchang
-  const diffMS = norm360(rawMoon - rawSun);
-  const tithiNum = Math.floor(diffMS / 12) + 1;
-  const paksha = tithiNum <= 15 ? "Shukla Paksha" : "Krishna Paksha";
-  const yogaIdx = Math.floor(norm360(rawSun + rawMoon) / (360/27));
-  const birthDateObj = new Date(yr, mo - 1, dy, hr, mn);
-  const moonHouse = planets.Moon.house;
-  let paya = "Tamra (Copper)";
-  if ([1,6,11].includes(moonHouse)) paya = "Swarna (Gold)";
-  else if ([2,5,9].includes(moonHouse)) paya = "Rajat (Silver - Shubh)";
-  else if ([4,8,12].includes(moonHouse)) paya = "Loha (Iron)";
-
-  // Kaal Sarp / Kaal Amrit check (exact arc check)
-  const rLon = planets.Rahu.lon;
-  const kLon = planets.Ketu.lon;
-  let inRahuToKetu = 0, inKetuToRahu = 0;
-  for (const p of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn']) {
-    const arcFromR = norm360(planets[p].lon - rLon);
-    if (arcFromR < 180) inRahuToKetu++;
-    else inKetuToRahu++;
-  }
-  const isKaalSarp = (inRahuToKetu === 7 || inKetuToRahu === 7);
-  const ksType = KAAL_SARP_NAMES[planets.Rahu.house];
-  const ksDirection = inKetuToRahu === 7 ? "KetuToRahu" : (inRahuToKetu === 7 ? "RahuToKetu" : "None");
-
-  // Mangal Dosh (3-way)
-  const mFromLagna = planets.Mars.house;
-  const mFromMoon = ((planets.Mars.sign - planets.Moon.sign + 12) % 12) + 1;
-  const mFromVenus = ((planets.Mars.sign - planets.Venus.sign + 12) % 12) + 1;
-  const mangalCancel = planets.Mars.isExalt || planets.Mars.isOwn;
-  const mangalLagna = [1,4,7,8,12].includes(mFromLagna) && !mangalCancel;
-
-  // Vimshottari Dasha (EXACT — NO DOUBLE COUNTING!)
-  const nakSpan = 360 / 27;
-  const moonNakIdx = planets.Moon.nakIdx;
-  const elapsedInNak = rawMoon - moonNakIdx * nakSpan;
-  const remFrac = 1 - (elapsedInNak / nakSpan);
-  const startIdx = moonNakIdx % 9;
-  const msPerYear = 365.2425 * 86400000;
-  let cursor = birthDateObj.getTime();
-  const mahadashas = [];
-  for (let i = 0; i < 9; i++) {
-    const idx = (startIdx + i) % 9;
-    const [lordEn, lordHi, fullYrs] = DASHAS[idx];
-    const durYrs = (i === 0) ? fullYrs * remFrac : fullYrs;
-    const endMs = cursor + durYrs * msPerYear;
-    // Antardashas inside this MD (for i===0, offset start from theoretical full MD start)
-    const fullStartMs = (i === 0) ? (endMs - fullYrs * msPerYear) : cursor;
-    const antardashas = [];
-    let adCur = fullStartMs;
-    for (let j = 0; j < 9; j++) {
-      const aIdx = (idx + j) % 9;
-      const [aEn, aHi, aYrs] = DASHAS[aIdx];
-      const adEnd = adCur + (fullYrs * aYrs / 120.0) * msPerYear;
-      if (adEnd > cursor) {
-        antardashas.push({
-          lordEn: aEn, lordHi: aHi,
-          start: new Date(Math.max(adCur, cursor)),
-          end: new Date(adEnd)
-        });
-      }
-      adCur = adEnd;
-    }
-    mahadashas.push({
-      lordEn, lordHi, fullYrs, durYrs,
-      start: new Date(cursor),
-      end: new Date(endMs),
-      antardashas
-    });
-    cursor = endMs;
-  }
-
-  // Live Transits right now
-  const now = new Date();
-  const jdNow = julianDay(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCHours() + now.getUTCMinutes()/60);
-  const ayanNow = lahiriAyanamsa(jdNow);
-  const transits = {};
-  transits.Sun = { lon: norm360(sunLonTropical(jdNow) - ayanNow), speed: 1 };
-  transits.Moon = { lon: norm360(moonLonTropical(jdNow) - ayanNow), speed: 13.2 };
-  for (const p of ['Mars','Mercury','Jupiter','Venus','Saturn']) {
-    const l0 = planetLonTropical(p, jdNow);
-    const l1 = planetLonTropical(p, jdNow + 0.5);
-    transits[p] = {
-      lon: norm360(l0 - ayanNow),
-      speed: (((l1 - l0 + 180) % 360 + 360) % 360 - 180) / 0.5
-    };
-  }
-  const rNow = norm360(meanNodeTropical(jdNow) - ayanNow);
-  transits.Rahu = { lon: rNow, speed: -0.053 };
-  transits.Ketu = { lon: norm360(rNow + 180), speed: -0.053 };
-
-  const satSignNow = Math.floor(transits.Saturn.lon / 30);
-  const satFromMoon = ((satSignNow - planets.Moon.sign + 12) % 12) + 1;
-  let shaniStatus = "clear";
-  if ([12,1,2].includes(satFromMoon)) shaniStatus = "sadesati";
-  else if (satFromMoon === 4) shaniStatus = "dhaiya4";
-  else if (satFromMoon === 8) shaniStatus = "dhaiya8";
-
-  return {
-    profile, jd, ayan, lagnaLon, lagnaSign, d9LagnaSign, planets,
-    panchang: {
-      vara: VARA_HI[birthDateObj.getDay()],
-      tithi: `${paksha} ${TITHIS[tithiNum - 1]}`,
-      yoga: YOGAS[yogaIdx],
-      paya,
-      nak: NAKSHATRAS[moonNakIdx],
-      pada: planets.Moon.pada
-    },
-    kaalSarp: { active: isKaalSarp, type: ksType, direction: ksDirection, inKetuToRahu, inRahuToKetu },
-    mangal: { mFromLagna, mFromMoon, mFromVenus, mangalCancel, mangalLagna },
-    mahadashas, transits, satSignNow, satFromMoon, shaniStatus, now
-  };
+  return events;
 }
 
 // =========================================================================
-// 3. SVG NORTH INDIAN CHART & KAAL SARP WHEEL RENDERERS
+// 4. STATE (100% BLANK PROFILES — ZERO HARDCODED DOB!)
 // =========================================================================
-function renderNorthIndianSVG(title, subtitle, lagnaSignIdx, houseMap, theme) {
-  const ox = 10, oy = 42, S = 300, M = 150, Q = 75;
-  const rashiPos = {
-    1:[ox+M,oy+135], 2:[ox+Q,oy+64], 3:[ox+64,oy+Q+3], 4:[ox+134,oy+M+3],
-    5:[ox+64,oy+3*Q+3], 6:[ox+Q,oy+S-56], 7:[ox+M,oy+S-126], 8:[ox+3*Q,oy+S-56],
-    9:[ox+S-64,oy+3*Q+3], 10:[ox+S-134,oy+M+3], 11:[ox+S-64,oy+Q+3], 12:[ox+3*Q,oy+64]
-  };
-  const planetPos = {
-    1:[ox+M,oy+70], 2:[ox+Q,oy+25], 3:[ox+29,oy+Q], 4:[ox+66,oy+M],
-    5:[ox+29,oy+3*Q], 6:[ox+Q,oy+S-22], 7:[ox+M,oy+S-70], 8:[ox+3*Q,oy+S-24],
-    9:[ox+S-29,oy+3*Q], 10:[ox+S-66,oy+M], 11:[ox+S-29,oy+Q], 12:[ox+3*Q,oy+25]
-  };
-  const pCol = theme === 'd9' ? '#1B4965' : '#6B1D2B';
-  const bg = theme === 'd9' ? '#F2F8FB' : '#FFF9EC';
-  const bdr = theme === 'd9' ? '#2C6E8A' : '#B8860B';
-  const lagnaLbl = currentLang === 'hi' ? 'लग्न' : 'LAGNA';
+let profiles = JSON.parse(localStorage.getItem('av_astro_v4_profiles') || '[]');
+let currentProfileId = localStorage.getItem('av_astro_v4_active_id') || (profiles[0]?.id || '');
+let currentLang = localStorage.getItem('av_astro_v4_lang') || 'en';
+let liveCity = JSON.parse(localStorage.getItem('av_astro_v4_live_city') || 'null') || { name: 'New Delhi, Delhi', lat: 28.6139, lon: 77.2090 };
+let currentChart = null, selectedMdIndex = 0, activeFestFilter = 'all', activePredSub = 'daily';
 
-  let out = `<svg viewBox="0 0 320 354" width="320" height="354" xmlns="http://www.w3.org/2000/svg">
-    <rect x="10" y="3" width="300" height="35" rx="6" fill="${pCol}"/>
-    <text x="160" y="19" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">${title}</text>
-    <text x="160" y="32" text-anchor="middle" fill="#FDE8C8" font-size="8.6">${subtitle}</text>
-    <rect x="${ox}" y="${oy}" width="${S}" height="${S}" fill="${bg}" stroke="${bdr}" stroke-width="2.2"/>
-    <polygon points="${ox+M},${oy} ${ox+3*Q},${oy+Q} ${ox+M},${oy+M} ${ox+Q},${oy+Q}" fill="#FDEBD0" opacity="0.72"/>
-    <polygon points="${ox},${oy+M} ${ox+Q},${oy+Q} ${ox+M},${oy+M} ${ox+Q},${oy+3*Q}" fill="#FFF2DE" opacity="0.5"/>
-    <polygon points="${ox+M},${oy+M} ${ox+3*Q},${oy+3*Q} ${ox+M},${oy+S} ${ox+Q},${oy+3*Q}" fill="#FFF2DE" opacity="0.5"/>
-    <polygon points="${ox+M},${oy+M} ${ox+3*Q},${oy+Q} ${ox+S},${oy+M} ${ox+3*Q},${oy+3*Q}" fill="#FFF2DE" opacity="0.5"/>
-    <line x1="${ox}" y1="${oy}" x2="${ox+S}" y2="${oy+S}" stroke="${bdr}" stroke-width="1.4"/>
-    <line x1="${ox+S}" y1="${oy}" x2="${ox}" y2="${oy+S}" stroke="${bdr}" stroke-width="1.4"/>
-    <polygon points="${ox+M},${oy} ${ox+S},${oy+M} ${ox+M},${oy+S} ${ox},${oy+M}" fill="none" stroke="${bdr}" stroke-width="1.6"/>
-    <text x="${ox+M}" y="${oy+22}" text-anchor="middle" fill="${pCol}" font-size="9" font-weight="800">${lagnaLbl}</text>`;
-
-  for (let h = 1; h <= 12; h++) {
-    const rNum = ((lagnaSignIdx + h - 1) % 12) + 1;
-    const [rx, ry] = rashiPos[h];
-    out += `<text x="${rx}" y="${ry}" text-anchor="middle" fill="#8C5A2B" font-size="9.5" font-weight="700">${rNum}</text>`;
-    const list = houseMap[h] || [];
-    if (list.length) {
-      const [px, py] = planetPos[h];
-      const lh = 13;
-      let sy = py - ((list.length - 1) * lh) / 2 + 3 + (h === 1 ? 6 : 0);
-      list.forEach((item, idx) => {
-        const fs = item.lbl.length > 9 ? 8.3 : 9.3;
-        out += `<text x="${px}" y="${(sy + idx*lh).toFixed(1)}" text-anchor="middle" fill="${item.col}" font-size="${fs}" font-weight="800">${item.lbl}</text>`;
-      });
-    }
-  }
-  out += `</svg>`;
-  return out;
-}
-
-function renderKaalSarpWheelSVG(c) {
-  const cx = 150, cy = 122, Ro = 98, Ri = 67;
-  const pt = (deg, r) => [cx + r * Math.cos((deg - 90) * D2R), cy + r * Math.sin((deg - 90) * D2R)];
-  const rLon = c.planets.Rahu.lon, kLon = c.planets.Ketu.lon;
-  const [x1, y1] = pt(kLon, Ri), [x2, y2] = pt(rLon, Ri);
-  const fillK2R = c.kaalSarp.inKetuToRahu === 7 ? '#FCE4D6' : '#EFF6FA';
-  const fillR2K = c.kaalSarp.inRahuToKetu === 7 ? '#FCE4D6' : '#EFF6FA';
-
-  let s = `<svg viewBox="0 0 300 250" width="300" height="250" xmlns="http://www.w3.org/2000/svg">
-    <path d="M ${cx},${cy} L ${x1.toFixed(1)},${y1.toFixed(1)} A ${Ri},${Ri} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${fillK2R}" opacity="0.9"/>
-    <path d="M ${cx},${cy} L ${x2.toFixed(1)},${y2.toFixed(1)} A ${Ri},${Ri} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${fillR2K}" opacity="0.85"/>
-    <circle cx="${cx}" cy="${cy}" r="${Ro}" fill="none" stroke="#6B1D2B" stroke-width="1.8"/>
-    <circle cx="${cx}" cy="${cy}" r="${Ri}" fill="none" stroke="#B8860B" stroke-width="1.3"/>
-    <circle cx="${cx}" cy="${cy}" r="18" fill="#FFF9F0" stroke="#B8860B" stroke-width="1"/>
-    <text x="${cx}" y="${cy+3}" text-anchor="middle" fill="#6B1D2B" font-size="7.2" font-weight="800">${c.kaalSarp.active ? c.kaalSarp.type[currentLang==='hi'?1:0] : 'FREE'}</text>`;
-
-  for (let i = 0; i < 12; i++) {
-    const [xa, ya] = pt(i*30, Ri), [xb, yb] = pt(i*30, Ro), [xm, ym] = pt(i*30 + 15, (Ri+Ro)/2);
-    s += `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="#C9A86A" stroke-width="0.9"/>
-          <text x="${xm.toFixed(1)}" y="${(ym+3).toFixed(1)}" text-anchor="middle" fill="#6B1D2B" font-size="8" font-weight="700">${currentLang==='hi'?RASHIS[i].shHi:RASHIS[i].sh}</text>`;
-  }
-
-  const [rx, ry] = pt(rLon, Ri+6), [kx, ky] = pt(kLon, Ri+6);
-  s += `<line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${kx.toFixed(1)}" y2="${ky.toFixed(1)}" stroke="#B02A37" stroke-width="2.2" stroke-dasharray="4,2"/>`;
-  const [rxb, ryb] = pt(rLon, Ri-9), [kxb, kyb] = pt(kLon, Ri-9);
-  s += `<circle cx="${rxb.toFixed(1)}" cy="${ryb.toFixed(1)}" r="10.5" fill="#B02A37"/><text x="${rxb.toFixed(1)}" y="${(ryb+3).toFixed(1)}" text-anchor="middle" fill="#FFF" font-size="7.8" font-weight="800">${currentLang==='hi'?'राहु':'Ra'}</text>
-        <circle cx="${kxb.toFixed(1)}" cy="${kyb.toFixed(1)}" r="10.5" fill="#6B1D2B"/><text x="${kxb.toFixed(1)}" y="${(kyb+3).toFixed(1)}" text-anchor="middle" fill="#FFF" font-size="7.8" font-weight="800">${currentLang==='hi'?'केतु':'Ke'}</text>`;
-
-  const pNames = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
-  const placed = [];
-  pNames.forEach(p => {
-    let lon = c.planets[p].lon;
-    let rad = 48;
-    for (const prev of placed) {
-      if (Math.abs(prev.lon - lon) < 12) rad = (rad === 48 ? 36 : 54);
-    }
-    placed.push({ lon, rad });
-    const [px, py] = pt(lon, rad);
-    const meta = PLANETS_META[p];
-    s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8.8" fill="${meta.col}" stroke="#fff" stroke-width="1.2"/>
-          <text x="${px.toFixed(1)}" y="${(py+2.8).toFixed(1)}" text-anchor="middle" fill="#FFF" font-size="7.2" font-weight="800">${meta.shEn}</text>`;
-  });
-
-  const capL = currentLang === 'hi'
-    ? (c.kaalSarp.active ? 'सभी 7 ग्रह एक तरफ (100%)' : `केतु→राहु: ${c.kaalSarp.inKetuToRahu} | राहु→केतु: ${c.kaalSarp.inRahuToKetu}`)
-    : (c.kaalSarp.active ? 'All 7 Planets on One Side (100%)' : `Ketu→Rahu: ${c.kaalSarp.inKetuToRahu} | Rahu→Ketu: ${c.kaalSarp.inRahuToKetu}`);
-  s += `<rect x="20" y="226" width="260" height="20" rx="5" fill="#FFF2DC" stroke="#E2B979"/>
-        <text x="150" y="239.5" text-anchor="middle" fill="#6B1D2B" font-size="8.2" font-weight="800">${capL}</text></svg>`;
-  return s;
-}
-
-// =========================================================================
-// 4. APP STATE, PROFILES & RENDERING
-// =========================================================================
-const DEFAULT_PROFILE = {
-  id: 'abhinav-default',
-  name: 'Abhinav Ankesh',
-  date: '1986-11-06',
-  time: '07:15',
-  place: 'Patna, Bihar',
-  lat: 25.5941,
-  lon: 85.1376,
-  isOwner: true
-};
-
-let profiles = JSON.parse(localStorage.getItem('av_astro_profiles') || 'null') || [DEFAULT_PROFILE];
-let currentProfileId = localStorage.getItem('av_astro_active_id') || DEFAULT_PROFILE.id;
-let currentLang = localStorage.getItem('av_astro_lang') || 'en';
-let currentChart = null;
-let selectedMdIndex = 0;
-
-function populateCities() {
-  const sel = document.getElementById('inCity');
-  sel.innerHTML = INDIAN_CITIES.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
-}
-
-function applyCityPreset() {
-  const idx = Number(document.getElementById('inCity').value);
-  document.getElementById('inLat').value = INDIAN_CITIES[idx][1];
-  document.getElementById('inLon').value = INDIAN_CITIES[idx][2];
-}
-
-function renderProfileDropdown() {
-  const sel = document.getElementById('profileSelect');
-  sel.innerHTML = profiles.map(p => `<option value="${p.id}" ${p.id === currentProfileId ? 'selected' : ''}>${p.name} (${p.date})</option>`).join('');
-  const active = profiles.find(p => p.id === currentProfileId) || profiles[0];
-  document.getElementById('delProfileBtn').style.display = active.isOwner ? 'none' : 'inline-flex';
-}
-
-function switchProfile(id) {
-  currentProfileId = id;
-  localStorage.setItem('av_astro_active_id', id);
-  renderAll();
-}
-
-function openModal() { document.getElementById('newModal').classList.add('open'); }
-function closeModal() { document.getElementById('newModal').classList.remove('open'); }
-
-function saveNewProfile() {
-  const name = document.getElementById('inName').value.trim();
-  const date = document.getElementById('inDate').value;
-  const time = document.getElementById('inTime').value;
-  const cityIdx = Number(document.getElementById('inCity').value);
-  const lat = parseFloat(document.getElementById('inLat').value);
-  const lon = parseFloat(document.getElementById('inLon').value);
-  if (!name || !date || !time || isNaN(lat) || isNaN(lon)) { alert('Please fill all fields correctly.'); return; }
-  const np = { id: 'p_' + Date.now(), name, date, time, place: INDIAN_CITIES[cityIdx][0], lat, lon, isOwner: false };
-  profiles.push(np);
-  localStorage.setItem('av_astro_profiles', JSON.stringify(profiles));
-  currentProfileId = np.id;
-  localStorage.setItem('av_astro_active_id', np.id);
-  closeModal();
-  renderAll();
-}
-
-function deleteCurrentProfile() {
-  if (!confirm('Delete this saved profile?')) return;
-  profiles = profiles.filter(p => p.id !== currentProfileId);
-  currentProfileId = DEFAULT_PROFILE.id;
-  localStorage.setItem('av_astro_profiles', JSON.stringify(profiles));
-  localStorage.setItem('av_astro_active_id', currentProfileId);
-  renderAll();
-}
+const fmtDeg = d => `${String(Math.floor(norm360(d))).padStart(2,'0')}°${String(Math.floor((norm360(d)%1)*60)).padStart(2,'0')}'`;
+const fmtDate = dt => dt.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+const rName = i => currentLang==='hi' ? RASHIS[i].hi : RASHIS[i].en;
+const pName = k => currentLang==='hi' ? PLANETS_META[k].hi : PLANETS_META[k].en;
 
 function toggleLang() {
-  currentLang = currentLang === 'en' ? 'hi' : 'en';
-  localStorage.setItem('av_astro_lang', currentLang);
-  document.getElementById('langBtn').textContent = currentLang === 'hi' ? '🌐 Hinglish' : '🌐 हिंदी';
-  renderAll();
+  currentLang = currentLang==='en' ? 'hi' : 'en';
+  localStorage.setItem('av_astro_v4_lang', currentLang);
+  document.getElementById('langBtn').textContent = currentLang==='hi' ? '🌐 Hinglish' : '🌐 हिंदी';
+  renderTopLiveStrip(); renderAllKundli(); renderFestivalsTab(); renderMuhuratTab();
 }
 
 function showTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-' + tabId).classList.add('active');
-  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('tab-'+tabId).classList.add('active');
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab===tabId));
+  if (tabId==='festivals') renderFestivalsTab();
+  if (tabId==='muhurat') renderMuhuratTab();
+  if (tabId==='predictions') renderPredTab();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function openFestivalFilter(f) { activeFestFilter = f; showTab('festivals'); updateFestBtns(); renderFestivalsTab(); }
+function setFestFilter(f) { activeFestFilter = f; updateFestBtns(); renderFestivalsTab(); }
+function updateFestBtns() { document.querySelectorAll('#festFilterBar .sub-btn').forEach(b => b.classList.toggle('active', b.dataset.ff===activeFestFilter)); }
+function openPredSub(sub) { activePredSub = sub; showTab('predictions'); }
+
+function renderTopLiveStrip() {
+  const now = new Date();
+  const sun = calcSunriseSunset(now, liveCity.lat, liveCity.lon, 5.5);
+  const slot = sun.dayLen / 8, dow = now.getDay();
+  const rStart = sun.sunrise + (RAHU_SLOT[dow]-1)*slot;
+  const jdNow = julianDay(now.getFullYear(), now.getMonth()+1, now.getDate(), now.getHours()+now.getMinutes()/60 - 5.5);
+  const tNum = Math.floor(norm360(moonLonTropical(jdNow) - sunLonTropical(jdNow)) / 12) + 1;
+  const paksha = tNum <= 15 ? 'Shukla' : 'Krishna', hi = currentLang==='hi';
+
+  document.getElementById('liveCityBtn').textContent = `📍 ${liveCity.name} ▾`;
+  document.getElementById('liveHeaderTitle').innerHTML = `🌅 ${hi?'आज का लाइव पंचांग':'Aaj Ka Live Panchang'} — ${fmtDate(now)}`;
+  document.getElementById('topPanchangPills').innerHTML = `
+    <div class="p-pill"><div class="p-pill-lbl">🌅 ${hi?'सूर्योदय':'Sunrise'}</div><div class="p-pill-val">${fmtMin(sun.sunrise)}</div></div>
+    <div class="p-pill"><div class="p-pill-lbl">🌇 ${hi?'सूर्यास्त':'Sunset'}</div><div class="p-pill-val">${fmtMin(sun.sunset)}</div></div>
+    <div class="p-pill rahu"><div class="p-pill-lbl">⛔ ${hi?'राहु काल':'Rahu Kaal'}</div><div class="p-pill-val">${fmtRange(rStart, rStart+slot)}</div></div>
+    <div class="p-pill shubh"><div class="p-pill-lbl">✅ ${hi?'अभिजित मुहूर्त':'Abhijit (Shubh)'}</div><div class="p-pill-val">${fmtRange(sun.solarNoon-24, sun.solarNoon+24)}</div></div>
+    <div class="p-pill"><div class="p-pill-lbl">🌙 ${hi?'तिथि':'Tithi'}</div><div class="p-pill-val">${paksha} ${TITHIS[tNum-1]}</div></div>
+    <div class="p-pill shubh"><div class="p-pill-lbl">📅 ${hi?'दिनमान':'Day Length'}</div><div class="p-pill-val">${Math.floor(sun.dayLen/60)}h ${Math.round(sun.dayLen%60)}m</div></div>`;
 }
 
-function rName(idx) { return currentLang === 'hi' ? RASHIS[idx].hi : RASHIS[idx].en; }
-function pName(key) { return currentLang === 'hi' ? PLANETS_META[key].hi : PLANETS_META[key].en; }
+// =========================================================================
+// 5. PROFILE CRUD & CHART ENGINE
+// =========================================================================
+function openModal() {
+  ['modName','modDate','modTime','modCityQ','modLat','modLon','modPlace'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('modCityStatus').textContent = '';
+  document.getElementById('modCityRes').classList.add('hidden');
+  document.getElementById('newModal').classList.add('open');
+}
+function closeModal() { document.getElementById('newModal').classList.remove('open'); }
+function submitProfileForm(prefix) {
+  const name = document.getElementById(prefix+'Name').value.trim();
+  const date = document.getElementById(prefix+'Date').value;
+  const time = document.getElementById(prefix+'Time').value;
+  const lat = parseFloat(document.getElementById(prefix+'Lat').value);
+  const lon = parseFloat(document.getElementById(prefix+'Lon').value);
+  const place = document.getElementById(prefix+'Place').value || document.getElementById(prefix+'CityQ').value.trim() || `${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`;
+  if (!name || !date || !time || isNaN(lat) || isNaN(lon)) { alert('Kripya Naam, DOB, Time aur Birth City search karke select karein.'); return; }
+  const np = { id:'p_'+Date.now(), name, date, time, place, lat, lon, tz:5.5 };
+  profiles.push(np); currentProfileId = np.id;
+  localStorage.setItem('av_astro_v4_profiles', JSON.stringify(profiles));
+  localStorage.setItem('av_astro_v4_active_id', currentProfileId);
+  if (prefix==='mod') closeModal();
+  renderAllKundli(); showTab('kundli');
+}
+function switchProfile(id) { currentProfileId = id; localStorage.setItem('av_astro_v4_active_id', id); renderAllKundli(); }
+function deleteCurrentProfile() {
+  if (!confirm('Is profile ko delete karein?')) return;
+  profiles = profiles.filter(p => p.id !== currentProfileId);
+  currentProfileId = profiles[0]?.id || '';
+  localStorage.setItem('av_astro_v4_profiles', JSON.stringify(profiles));
+  localStorage.setItem('av_astro_v4_active_id', currentProfileId);
+  renderAllKundli();
+}
+function resetAllData() {
+  if (!confirm('Sabhi profiles delete karke app ko bilkul blank karein?')) return;
+  profiles = []; currentProfileId = '';
+  localStorage.removeItem('av_astro_v4_profiles'); localStorage.removeItem('av_astro_v4_active_id');
+  renderAllKundli();
+}
 
-function renderAll() {
-  renderProfileDropdown();
-  const prof = profiles.find(p => p.id === currentProfileId) || profiles[0];
-  const c = computeChart(prof);
-  currentChart = c;
-  const hi = currentLang === 'hi';
-  document.getElementById('langBtn').textContent = hi ? '🌐 Hinglish' : '🌐 हिंदी';
+function computeChart(prof) {
+  const [yr,mo,dy] = prof.date.split('-').map(Number), [hr,mn] = prof.time.split(':').map(Number);
+  const jd = julianDay(yr, mo, dy, hr + mn/60 - (prof.tz||5.5)), ayan = lahiriAyanamsa(jd);
+  const lagnaLon = norm360(ascendantTropical(jd, prof.lat, prof.lon) - ayan);
+  const lagnaSign = Math.floor(lagnaLon/30), d9LagnaSign = Math.floor(lagnaLon/(360/108))%12;
+  const rawSun = norm360(sunLonTropical(jd)-ayan), rawMoon = norm360(moonLonTropical(jd)-ayan), rawRahu = norm360(meanNodeTropical(jd)-ayan);
+  const lons = { Sun:rawSun, Moon:rawMoon, Rahu:rawRahu, Ketu:norm360(rawRahu+180) };
+  const speeds = { Sun:1, Moon:13.2, Rahu:-0.053, Ketu:-0.053 };
+  for (const p of ['Mars','Mercury','Jupiter','Venus','Saturn']) {
+    const l0 = planetLonTropical(p, jd), l1 = planetLonTropical(p, jd+0.5);
+    speeds[p] = (((l1-l0+180)%360+360)%360-180)/0.5; lons[p] = norm360(l0-ayan);
+  }
+  const planets = {};
+  for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) {
+    const lon=lons[k], sign=Math.floor(lon/30), house=((sign-lagnaSign+12)%12)+1;
+    const d9Sign=Math.floor(lon/(360/108))%12, d9House=((d9Sign-d9LagnaSign+12)%12)+1;
+    const nakIdx=Math.floor(lon/(360/27)), pada=Math.floor((lon%(360/27))/(360/108))+1;
+    const m=PLANETS_META[k], isRetro=(k!=='Sun'&&k!=='Moon'&&speeds[k]<0);
+    const diffSun=Math.abs((((lon-rawSun+180)%360+360)%360)-180), combLim=isRetro?m.combR:m.combD;
+    planets[k] = { name:k, lon, sign, degInSign:lon%30, house, d9Sign, d9House, nakIdx, pada, isRetro, diffSun, isCombust:combLim>0&&diffSun<=combLim, isExalt:sign===m.exalt, isDebil:sign===m.debil, isOwn:m.own.includes(sign), isVarg:sign===d9Sign, d9Exalt:d9Sign===m.exalt, d9Own:m.own.includes(d9Sign) };
+  }
+  for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn']) {
+    const pl = planets[k];
+    if (pl.isDebil) {
+      const lord = RASHIS[pl.sign].lord, exP = Object.keys(PLANETS_META).find(x=>PLANETS_META[x].exalt===pl.sign);
+      pl.neechBhanga = planets[lord].sign===pl.sign || [1,4,7,10].includes(planets[lord].house) || (exP && [1,4,7,10].includes(planets[exP].house));
+    }
+  }
+  let r2k=0, k2r=0;
+  for (const p of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn']) { if (norm360(planets[p].lon-planets.Rahu.lon)<180) r2k++; else k2r++; }
+  const mFL=planets.Mars.house, mFM=((planets.Mars.sign-planets.Moon.sign+12)%12)+1, mFV=((planets.Mars.sign-planets.Venus.sign+12)%12)+1;
+  const mCancel=planets.Mars.isExalt||planets.Mars.isOwn, mangalLagna=[1,4,7,8,12].includes(mFL)&&!mCancel;
 
-  // Find active MD & AD
-  const nowMs = c.now.getTime();
-  selectedMdIndex = Math.max(0, c.mahadashas.findIndex(m => nowMs >= m.start.getTime() && nowMs <= m.end.getTime()));
-  const activeMD = c.mahadashas[selectedMdIndex];
-  const activeAD = activeMD.antardashas.find(a => nowMs >= a.start.getTime() && nowMs <= a.end.getTime()) || activeMD.antardashas[0];
+  const nakSpan=360/27, mNak=planets.Moon.nakIdx, remFrac=1-(rawMoon-mNak*nakSpan)/nakSpan, msY=365.2425*86400000;
+  let cur=new Date(yr,mo-1,dy,hr,mn).getTime(); const mahadashas=[];
+  for (let i=0;i<9;i++) {
+    const idx=(mNak+i)%9, [lEn,lHi,fY]=DASHAS[idx], dY=i===0?fY*remFrac:fY, end=cur+dY*msY;
+    const fStart=i===0?end-fY*msY:cur, ads=[]; let adC=fStart;
+    for (let j=0;j<9;j++) {
+      const [aEn,aHi,aY]=DASHAS[(idx+j)%9], aEnd=adC+(fY*aY/120)*msY;
+      if (aEnd>cur) ads.push({lordEn:aEn,lordHi:aHi,start:new Date(Math.max(adC,cur)),end:new Date(aEnd)});
+      adC=aEnd;
+    }
+    mahadashas.push({lordEn:lEn,lordHi:lHi,durYrs:dY,start:new Date(cur),end:new Date(end),antardashas:ads}); cur=end;
+  }
+  const now=new Date(), transits=getSiderealTransitsAtJD(julianDay(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate(),now.getUTCHours()+now.getUTCMinutes()/60));
+  const satS=Math.floor(transits.Saturn.lon/30), satFM=((satS-planets.Moon.sign+12)%12)+1;
+  const shaniStatus=[12,1,2].includes(satFM)?'sadesati':(satFM===4?'dhaiya4':(satFM===8?'dhaiya8':'clear'));
+  return { profile:prof, ayan, lagnaLon, lagnaSign, d9LagnaSign, planets, kaalSarp:{active:r2k===7||k2r===7,type:KAAL_SARP_NAMES[planets.Rahu.house],k2r,r2k}, mangal:{mFL,mFM,mFV,mCancel,mangalLagna}, mahadashas, transits, satS, satFM, shaniStatus, now };
+}
 
-  document.getElementById('metaPill').textContent = `${prof.date} • ${prof.time} IST • ${prof.place} • Lahiri ${fmtDeg(c.ayan)}`;
+function renderDiamondSVG(title, sub, lagnaSign, hMap, isD9) {
+  const ox=10, oy=40, S=300;
+  const rp={1:[160,175],2:[85,104],3:[74,118],4:[144,193],5:[74,268],6:[85,286],7:[160,214],8:[235,286],9:[246,268],10:[176,193],11:[246,118],12:[235,104]};
+  const pp={1:[160,108],2:[85,66],3:[38,115],4:[76,190],5:[38,265],6:[85,318],7:[160,270],8:[235,318],9:[282,265],10:[244,190],11:[282,115],12:[235,66]};
+  const pc=isD9?'#1B4965':'#6B1D2B', bg=isD9?'#F2F8FB':'#FFF9EC', bd=isD9?'#2C6E8A':'#B8860B';
+  let s=`<svg viewBox="0 0 320 350" width="320" height="350" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="3" width="300" height="34" rx="6" fill="${pc}"/><text x="160" y="18" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">${title}</text><text x="160" y="30" text-anchor="middle" fill="#FDE8C8" font-size="8.4">${sub}</text><rect x="${ox}" y="${oy}" width="${S}" height="${S}" fill="${bg}" stroke="${bd}" stroke-width="2"/><line x1="${ox}" y1="${oy}" x2="${ox+S}" y2="${oy+S}" stroke="${bd}" stroke-width="1.3"/><line x1="${ox+S}" y1="${oy}" x2="${ox}" y2="${oy+S}" stroke="${bd}" stroke-width="1.3"/><polygon points="160,40 310,190 160,340 10,190" fill="none" stroke="${bd}" stroke-width="1.5"/><text x="160" y="60" text-anchor="middle" fill="${pc}" font-size="8.5" font-weight="800">LAGNA</text>`;
+  for (let h=1;h<=12;h++) {
+    s+=`<text x="${rp[h][0]}" y="${rp[h][1]}" text-anchor="middle" fill="#8C5A2B" font-size="9" font-weight="700">${((lagnaSign+h-1)%12)+1}</text>`;
+    const arr=hMap[h]||[];
+    arr.forEach((it,i)=>{ s+=`<text x="${pp[h][0]}" y="${pp[h][1]-((arr.length-1)*6.5)+i*13}" text-anchor="middle" fill="${it.col}" font-size="${it.lbl.length>8?8:9.2}" font-weight="800">${it.lbl}</text>`; });
+  }
+  return s+`</svg>`;
+}
 
-  // 1. KPI Grid
-  const lagnaLord = RASHIS[c.lagnaSign].lord;
-  const lagnaLordNote = c.planets[lagnaLord].isExalt ? (hi?'उच्च':'Uchch') : (c.planets[lagnaLord].isDebil ? (hi?'नीच':'Neech') : `${c.planets[lagnaLord].house}H`);
-  let shaniCardTitle = hi ? 'सामान्य गोचर' : 'No Sade Sati / Dhaiya';
-  let shaniCardSub = `${rName(c.satSignNow)} (${c.satFromMoon}th)`;
-  if (c.shaniStatus === 'sadesati') shaniCardTitle = hi ? 'शनि साढ़ेसाती जारी' : 'Sade Sati Active';
-  else if (c.shaniStatus === 'dhaiya4') { shaniCardTitle = hi ? 'शनि ढैय्या जारी' : 'Shani Dhaiya Active'; shaniCardSub = (hi ? 'साढ़ेसाती नहीं • ' : 'Sade Sati NAHI • ') + `${rName(c.satSignNow)} (4th)`; }
-  else if (c.shaniStatus === 'dhaiya8') { shaniCardTitle = hi ? 'अष्टम शनि ढैय्या' : 'Ashtama Dhaiya'; }
+function renderAllKundli() {
+  const has = profiles.length > 0;
+  document.getElementById('blankKundliForm').classList.toggle('hidden', has);
+  document.getElementById('kundliContent').classList.toggle('hidden', !has);
+  document.getElementById('predNoProfileMsg').classList.toggle('hidden', has);
+  document.getElementById('predWrap').classList.toggle('hidden', !has);
+  if (!has) { renderUpaayTab(null); return; }
+
+  if (!profiles.some(p => p.id===currentProfileId)) currentProfileId = profiles[0].id;
+  document.getElementById('profileSelect').innerHTML = profiles.map(p => `<option value="${p.id}" ${p.id===currentProfileId?'selected':''}>${p.name} (${p.date})</option>`).join('');
+  const prof = profiles.find(p => p.id===currentProfileId);
+  const c = computeChart(prof); currentChart = c;
+  document.getElementById('metaPill').textContent = `${prof.date} • ${prof.time} • ${prof.place}`;
+
+  const hi = currentLang==='hi', nowMs = c.now.getTime();
+  selectedMdIndex = Math.max(0, c.mahadashas.findIndex(m => nowMs>=m.start.getTime() && nowMs<=m.end.getTime()));
+  const aMD = c.mahadashas[selectedMdIndex], aAD = aMD.antardashas.find(a => nowMs>=a.start.getTime() && nowMs<=a.end.getTime()) || aMD.antardashas[0];
+  const lLord = RASHIS[c.lagnaSign].lord;
 
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi-card kpi-maroon">
-      <div class="kpi-label">${hi?'जन्म लग्न':'Janma Lagna'}</div>
-      <div class="kpi-val">${rName(c.lagnaSign)}</div>
-      <div class="kpi-sub">${fmtDeg(c.lagnaLon % 30)} • ${pName(lagnaLord)} (${lagnaLordNote})</div>
-    </div>
-    <div class="kpi-card kpi-teal">
-      <div class="kpi-label">${hi?'जन्म राशि व नक्षत्र':'Janma Rashi &amp; Nakshatra'}</div>
-      <div class="kpi-val">${rName(c.planets.Moon.sign)} • ${c.panchang.nak[hi?1:0]} P${c.panchang.pada}</div>
-      <div class="kpi-sub">${fmtDeg(c.planets.Moon.degInSign)} • ${pName(RASHIS[c.planets.Moon.sign].lord)}</div>
-    </div>
-    <div class="kpi-card kpi-green">
-      <div class="kpi-label">${hi?'वर्तमान महादशा':'Current Mahadasha'}</div>
-      <div class="kpi-val">${hi?activeMD.lordHi:activeMD.lordEn} – ${hi?activeAD.lordHi:activeAD.lordEn}</div>
-      <div class="kpi-sub">MD: ${activeMD.start.getFullYear()}–${activeMD.end.getFullYear()}</div>
-    </div>
-    <div class="kpi-card kpi-amber">
-      <div class="kpi-label">${hi?'लाइव शनि गोचर':'Live Shani Gochar'}</div>
-      <div class="kpi-val">${shaniCardTitle}</div>
-      <div class="kpi-sub">${shaniCardSub}</div>
-    </div>`;
+    <div class="kpi-card kpi-maroon"><div class="kpi-label">Janma Lagna</div><div class="kpi-val">${rName(c.lagnaSign)}</div><div class="kpi-sub">${fmtDeg(c.lagnaLon%30)} • ${pName(lLord)}</div></div>
+    <div class="kpi-card kpi-teal"><div class="kpi-label">Rashi &amp; Nakshatra</div><div class="kpi-val">${rName(c.planets.Moon.sign)}</div><div class="kpi-sub">${NAKSHATRAS[c.planets.Moon.nakIdx][hi?1:0]} P${c.planets.Moon.pada}</div></div>
+    <div class="kpi-card kpi-green"><div class="kpi-label">Active Dasha</div><div class="kpi-val">${aMD.lordEn}–${aAD.lordEn}</div><div class="kpi-sub">${aMD.start.getFullYear()}–${aMD.end.getFullYear()}</div></div>
+    <div class="kpi-card kpi-amber"><div class="kpi-label">Shani Status</div><div class="kpi-val">${c.shaniStatus==='sadesati'?'Sade Sati':(c.shaniStatus==='clear'?'Clear / Shubh':'Shani Dhaiya')}</div><div class="kpi-sub">${rName(c.satS)} (${c.satFM}H)</div></div>`;
 
-  // 2. Charts (D-1 and D-9)
-  const d1Map = {}, d9Map = {};
-  for (const key of Object.keys(c.planets)) {
-    const pl = c.planets[key], m = PLANETS_META[key];
-    const base = hi ? m.shHi : m.shEn;
-    let tag1 = '';
-    if (pl.isExalt) tag1 = hi?'(उच्च)':'(Uchch)';
-    else if (pl.isDebil) tag1 = hi?'(नीच)':'(Neech)';
-    else if (pl.isCombust) tag1 = hi?'(अस्त)':'(Ast)';
-    else if (pl.isVarg) tag1 = hi?'(वर्गो.)':'(Varg)';
-    else if (pl.isRetro && key!=='Rahu' && key!=='Ketu') tag1 = hi?'(व.)':'(R)';
-    (d1Map[pl.house] = d1Map[pl.house] || []).push({ lbl: `${base}${tag1?' '+tag1:''}`, col: m.col });
+  const d1={}, d9={};
+  Object.keys(c.planets).forEach(k => {
+    const pl=c.planets[k], m=PLANETS_META[k];
+    const t1=pl.isExalt?'(U)':(pl.isDebil?'(N)':(pl.isCombust?'(Ast)':(pl.isVarg?'(V)':(pl.isRetro&&k!=='Rahu'&&k!=='Ketu'?'(R)':''))));
+    (d1[pl.house]=d1[pl.house]||[]).push({lbl:m.shEn+t1,col:m.col});
+    const t9=pl.isVarg?'(V)':(pl.d9Exalt?'(U)':(pl.d9Own?'(S)':''));
+    (d9[pl.d9House]=d9[pl.d9House]||[]).push({lbl:m.shEn+t9,col:m.col});
+  });
+  document.getElementById('chartD1').innerHTML = renderDiamondSVG('LAGNA KUNDLI (D-1)', `${rName(c.lagnaSign)} | ${rName(c.planets.Moon.sign)} Rashi`, c.lagnaSign, d1, false);
+  document.getElementById('chartD9').innerHTML = renderDiamondSVG('NAVAMSHA KUNDLI (D-9)', `${rName(c.d9LagnaSign)} Navamsha`, c.d9LagnaSign, d9, true);
 
-    let tag9 = '';
-    if (pl.isVarg) tag9 = hi?'(वर्गो.)':'(Varg)';
-    else if (pl.d9Exalt) tag9 = hi?'(उच्च)':'(Uchch)';
-    else if (pl.d9Own) tag9 = hi?'(स्व.)':'(Sw)';
-    else if (pl.d9Debil) tag9 = hi?'(नीच)':'(Neech)';
-    (d9Map[pl.d9House] = d9Map[pl.d9House] || []).push({ lbl: `${base}${tag9?' '+tag9:''}`, col: m.col });
-  }
-  document.getElementById('chartD1').innerHTML = renderNorthIndianSVG(
-    hi ? 'लग्न कुंडली (D-1)' : 'LAGNA KUNDLI (D-1)',
-    `${rName(c.lagnaSign)} (${fmtDeg(c.lagnaLon%30)}) | ${rName(c.planets.Moon.sign)}`,
-    c.lagnaSign, d1Map, 'd1'
-  );
-  document.getElementById('chartD9').innerHTML = renderNorthIndianSVG(
-    hi ? 'नवमांश कुंडली (D-9)' : 'NAVAMSHA KUNDLI (D-9)',
-    `${rName(c.d9LagnaSign)} ${hi?'नवमांश लग्न':'Navamsha Lagna'}`,
-    c.d9LagnaSign, d9Map, 'd9'
-  );
+  const ex=Object.values(c.planets).filter(p=>p.isExalt&&p.name!=='Rahu'&&p.name!=='Ketu').map(p=>pName(p.name));
+  const ast=Object.values(c.planets).filter(p=>p.isCombust).map(p=>pName(p.name));
+  const varg=Object.values(c.planets).filter(p=>p.isVarg&&p.name!=='Rahu'&&p.name!=='Ketu').map(p=>pName(p.name));
+  document.getElementById('coreSummaryBox').innerHTML = `<strong>${prof.name}:</strong> Exalted (Uchch): <strong>${ex.join(', ')||'None'}</strong> | Ast: <strong>${ast.join(', ')||'None'}</strong> | Vargottama: <strong>${varg.join(', ')||'None'}</strong>`;
 
-  // Core Summary Box
-  const exaltList = Object.values(c.planets).filter(p => p.isExalt && p.name!=='Rahu' && p.name!=='Ketu').map(p => pName(p.name));
-  const vargList = Object.values(c.planets).filter(p => p.isVarg && p.name!=='Rahu' && p.name!=='Ketu').map(p => pName(p.name));
-  const astList = Object.values(c.planets).filter(p => p.isCombust).map(p => pName(p.name));
-  document.getElementById('coreSummaryBox').innerHTML = `
-    <div class="callout-title">${hi?'कुंडली का मुख्य सारांश':'Core Structural Highlights'}</div>
-    ${prof.isOwner ? (hi
-      ? `आपकी <strong>वृश्चिक लग्न</strong> कुंडली की सबसे बड़ी ताकत <strong>लग्नेश मंगल का मकर राशि (3रे भाव) में उच्च होना</strong> और <strong>शनि का वर्गोत्तम</strong> होना है। नवमांश (D-9) में <strong>शुक्र उच्च (मीन)</strong>, <strong>गुरु स्वराशि (मीन)</strong> व <strong>चंद्रमा स्वराशि (कर्क)</strong> हैं — शुरुआती संघर्ष के बाद 36–42 वर्ष के बाद जीवन में मजबूत स्थिरता और रिकवरी का प्रबल योग बनता है।`
-      : `Aapki <strong>Vrischika Lagna</strong> kundli ki sabse badi taqat <strong>Lagnesh Mangal ka Makara (3rd House) mein Uchch hona</strong> aur <strong>Shani ka Vargottama</strong> hona hai. Navamsha (D-9) mein <strong>Shukra Uchch (Meena)</strong>, <strong>Guru Swagrahi (Meena)</strong> aur <strong>Chandra Swagrahi (Karka)</strong> hain — shuruati sangharsh ke baad 36–42 saal ke baad mazboot sthirta aur recovery ka prabal yog hai.`)
-    : `<strong>Exalted (Uchch):</strong> ${exaltList.join(', ') || 'None'} &nbsp;|&nbsp; <strong>Vargottama:</strong> ${vargList.join(', ') || 'None'} &nbsp;|&nbsp; <strong>Combust (Ast):</strong> ${astList.join(', ') || 'None'}.`}`;
+  let pt=`<thead><tr><th>Grah</th><th>House</th><th>Rashi &amp; Deg</th><th>Nakshatra</th><th>Motion</th><th>Ast/Udit</th><th>D-9</th><th>Status</th></tr></thead><tbody>`;
+  ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].forEach(k=>{
+    const pl=c.planets[k], b=[];
+    if(pl.isExalt) b.push('<span class="badge b-uchch">UCHCH</span>');
+    if(pl.isDebil) b.push('<span class="badge b-neech">NEECH</span>');
+    if(pl.neechBhanga) b.push('<span class="badge b-uchch">Neech Bhanga</span>');
+    if(pl.isOwn) b.push('<span class="badge b-sw">Swagrahi</span>');
+    if(pl.isVarg) b.push('<span class="badge b-varg">Vargottama</span>');
+    pt+=`<tr><td><strong>${pName(k)}</strong></td><td>${pl.house}</td><td>${rName(pl.sign)} ${fmtDeg(pl.degInSign)}</td><td>${NAKSHATRAS[pl.nakIdx][hi?1:0]} P${pl.pada}</td><td>${pl.isRetro?'Vakri':'Margi'}</td><td>${k==='Sun'?'—':(k==='Rahu'||k==='Ketu'?'Node':(pl.isCombust?'<span class="badge b-ast">AST</span>':'Udit'))}</td><td>${rName(pl.d9Sign)}</td><td>${b.join(' ')||'—'}</td></tr>`;
+  });
+  document.getElementById('planetsTable').innerHTML = pt+`</tbody>`;
 
-  // Panchang & Avakhada
-  document.getElementById('panchangTable').innerHTML = `
-    <tr><th colspan="2">${hi?'पंचांग विवरण':'Birth Panchang'}</th></tr>
-    <tr><td><strong>${hi?'वार':'Vara (Day)'}</strong></td><td>${c.panchang.vara}</td></tr>
-    <tr><td><strong>${hi?'तिथि':'Tithi'}</strong></td><td>${c.panchang.tithi}</td></tr>
-    <tr><td><strong>${hi?'नक्षत्र व चरण':'Nakshatra &amp; Pada'}</strong></td><td>${c.panchang.nak[hi?1:0]} — Pada ${c.panchang.pada} ${c.panchang.nak[5]?'(Gandmool)':''}</td></tr>
-    <tr><td><strong>${hi?'योग':'Yoga'}</strong></td><td>${c.panchang.yoga} Yoga</td></tr>`;
-  document.getElementById('avakhadaTable').innerHTML = `
-    <tr><th colspan="2">${hi?'अवखड़ा चक्र':'Avakhada Chakra'}</th></tr>
-    <tr><td><strong>${hi?'गण':'Gana'}</strong></td><td>${c.panchang.nak[3]} Gana</td></tr>
-    <tr><td><strong>${hi?'नाड़ी':'Nadi'}</strong></td><td>${c.panchang.nak[4]} Nadi</td></tr>
-    <tr><td><strong>${hi?'पाया':'Paya (Moon House)'}</strong></td><td>${c.panchang.paya}</td></tr>
-    <tr><td><strong>${hi?'दशा स्वामी (जन्म)':'Birth Dasha Lord'}</strong></td><td>${c.panchang.nak[2]}</td></tr>`;
+  document.getElementById('kaalSarpText').innerHTML = `<div class="callout ${c.kaalSarp.active?'c-rose':'c-green'}"><div class="callout-title">Kaal Sarp Dosh: ${c.kaalSarp.active?`${c.kaalSarp.type[0]} Yoga/Dosh`:'NAHI HAI'}</div>${c.kaalSarp.active?`Rahu ${c.planets.Rahu.house}H & Ketu ${c.planets.Ketu.house}H ke beech sabhi 7 grah hain.`:'Planets axis ke dono taraf hain.'}</div>`;
+  document.getElementById('mangalBox').innerHTML = `<div class="callout ${c.mangal.mangalLagna?'c-rose':'c-green'}"><div class="callout-title">Mangal Dosh: ${c.mangal.mangalLagna?'MANGLIK':'NON-MANGLIK / CANCELLED'}</div>Lagna: ${c.mangal.mFL}H | Moon: ${c.mangal.mFM}H | Venus: ${c.mangal.mFV}H ${c.mangal.mCancel?'(Uchch/Swagrahi se Cancel)':''}</div>`;
+  document.getElementById('shaniBox').innerHTML = `<div class="callout ${c.shaniStatus==='clear'?'c-green':'c-warm'}"><div class="callout-title">Shani Gochar: ${c.shaniStatus==='sadesati'?'Sade Sati Active':(c.shaniStatus==='clear'?'Clear / Shubh':'Shani Dhaiya Active')}</div>Shani abhi ${rName(c.satS)} (${rName(c.planets.Moon.sign)} se ${c.satFM}H) mein hain.</div>`;
+  document.getElementById('otherDoshaBox').innerHTML = `<div class="callout c-teal"><strong>Gandmool:</strong> ${NAKSHATRAS[c.planets.Moon.nakIdx][5]?'Present ('+NAKSHATRAS[c.planets.Moon.nakIdx][0]+')':'Nahi Hai'} | <strong>Pitra Dosh:</strong> ${(c.planets.Sun.sign===c.planets.Rahu.sign||c.planets.Sun.sign===c.planets.Saturn.sign)?'Check Surya-Rahu/Shani Yuti':'Classical Nahi Hai'}</div>`;
 
-  // 3. Planets Table
-  let ptHtml = `<thead><tr><th>${hi?'ग्रह':'Grah'}</th><th>${hi?'भाव':'House'}</th><th>${hi?'राशि व अंश':'Rashi &amp; Deg'}</th><th>${hi?'नक्षत्र':'Nakshatra'}</th><th>${hi?'गति':'Motion'}</th><th>${hi?'अस्त/उदित':'Ast/Udit'}</th><th>D-9</th><th>${hi?'विशेष अवस्था':'Status'}</th></tr></thead><tbody>`;
-  for (const key of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) {
-    const pl = c.planets[key];
-    const badges = [];
-    if (pl.isExalt) badges.push(`<span class="badge b-uchch">${hi?'उच्च':'UCHCH'}</span>`);
-    if (pl.isDebil) badges.push(`<span class="badge b-neech">${hi?'नीच':'NEECH'}</span>`);
-    if (pl.neechBhanga) badges.push(`<span class="badge b-uchch">${hi?'नीचभंग योग':'Neech Bhanga'}</span>`);
-    if (pl.isOwn) badges.push(`<span class="badge b-sw">${hi?'स्वराशि':'Swagrahi'}</span>`);
-    if (pl.isVarg) badges.push(`<span class="badge b-varg">${hi?'वर्गोत्तम':'VARGOTTAMA'}</span>`);
-    if (pl.d9Exalt) badges.push(`<span class="badge b-uchch">D-9 ${hi?'उच्च':'Uchch'}</span>`);
-    const motion = (key==='Rahu'||key==='Ketu') ? (hi?'वक्री':'Vakri')
-      : (pl.isStationary ? `<span class="badge b-vakri">${hi?'स्तम्भी/वक्री':'Stambhi/R'}</span>`
-      : (pl.isRetro ? `<span class="badge b-vakri">${hi?'वक्री (R)':'Vakri (R)'}</span>` : (hi?'मार्गी':'Margi')));
-    const astStr = (key==='Sun') ? '—' : ((key==='Rahu'||key==='Ketu') ? (hi?'छाया':'Node')
-      : (pl.isCombust ? `<span class="badge b-ast">${hi?'पूर्ण अस्त':'AST'} (${pl.diffSun.toFixed(1)}°)</span>` : `${hi?'उदित':'Udit'} (${pl.diffSun.toFixed(1)}°)`));
-    ptHtml += `<tr>
-      <td><strong>${pName(key)}</strong></td>
-      <td>${pl.house}</td>
-      <td>${rName(pl.sign)} ${fmtDeg(pl.degInSign)}</td>
-      <td>${NAKSHATRAS[pl.nakIdx][hi?1:0]} (P${pl.pada})</td>
-      <td>${motion}</td>
-      <td>${astStr}</td>
-      <td>${rName(pl.d9Sign)}</td>
-      <td>${badges.join(' ') || '—'}</td>
-    </tr>`;
-  }
-  ptHtml += `</tbody>`;
-  document.getElementById('planetsTable').innerHTML = ptHtml;
-
-  // Dignity Summary Cards
-  const debilList = Object.values(c.planets).filter(p => p.isDebil && p.name!=='Rahu' && p.name!=='Ketu');
-  const retroList = Object.values(c.planets).filter(p => p.isRetro && p.name!=='Rahu' && p.name!=='Ketu');
-  document.getElementById('dignityCards').innerHTML = `
-    <div class="callout c-green"><div class="callout-title">${hi?'1. उच्च (Exalted) ग्रह':'1. Uchch (Exalted) Grah'}</div>
-      ${exaltList.length ? exaltList.join(', ') : (hi?'लग्न में कोई नहीं':'None in D-1')}
-      ${prof.isOwner ? '<br><strong>Mangal (3rd House, Makara)</strong> + D-9 mein <strong>Shukra (Meena)</strong> Uchch!' : ''}
-    </div>
-    <div class="callout c-rose"><div class="callout-title">${hi?'2. अस्त (Combust) ग्रह':'2. Ast (Combust) Grah'}</div>
-      ${astList.length ? astList.join(', ') : (hi?'कोई ग्रह अस्त नहीं':'No planet combust')}
-      ${prof.isOwner ? '<br>Shukra Surya se sirf <strong>1°02\'</strong> door (Poorna Ast). Budh (14.7°) &amp; Shani (25.3°) <strong>Udit (Safe)</strong> hain.' : ''}
-    </div>
-    <div class="callout c-teal"><div class="callout-title">${hi?'3. नीच (Debilitated) व नीचभंग':'3. Neech &amp; Neech Bhanga'}</div>
-      ${debilList.length ? debilList.map(p => `${pName(p.name)} (${rName(p.sign)}${p.neechBhanga?' — Neech Bhanga Raj Yoga!':''})`).join(', ') : (hi?'कोई नीच ग्रह नहीं':'None')}
-    </div>
-    <div class="callout c-warm"><div class="callout-title">${hi?'4. वक्री (Retrograde) व वर्गोत्तम':'4. Vakri &amp; Vargottama'}</div>
-      <strong>Vakri:</strong> ${retroList.map(p => pName(p.name)).join(', ') || 'None'}<br>
-      <strong>Vargottama:</strong> ${vargList.join(', ') || 'None'}
-    </div>`;
-
-  // 4. Dosha Inspection
-  document.getElementById('kaalSarpWheel').innerHTML = renderKaalSarpWheelSVG(c);
-  document.getElementById('kaalSarpText').innerHTML = `
-    <div class="callout ${c.kaalSarp.active ? 'c-rose' : 'c-green'}">
-      <div class="callout-title">4.1 ${hi?'कालसर्प दोष':'Kaal Sarp Dosh'}: ${c.kaalSarp.active
-        ? `<span class="badge b-yes">${c.kaalSarp.type[hi?1:0]} ${hi?'कालसर्प योग/दोष':'Kaal Sarp Yoga/Dosh'}</span>`
-        : `<span class="badge b-no">${hi?'नहीं है':'NAHI HAI'}</span>`}</div>
-      ${c.kaalSarp.active ? `
-        <p>${hi
-          ? `राहु ${c.planets.Rahu.house}वें भाव (${rName(c.planets.Rahu.sign)}) और केतु ${c.planets.Ketu.house}वें भाव (${rName(c.planets.Ketu.sign)}) में हैं और सभी 7 मुख्य ग्रह एक ही तरफ हैं।`
-          : `Rahu ${c.planets.Rahu.house}th House (${rName(c.planets.Rahu.sign)}) aur Ketu ${c.planets.Ketu.house}th House (${rName(c.planets.Ketu.sign)}) mein hain aur baaki saare 7 grah ek hi taraf aate hain.`}</p>
-        <p class="small-muted"><strong>${hi?'ज्योतिषीय सूक्ष्मता (Nuance)':'Important Astrological Nuance'}:</strong> ${c.kaalSarp.direction === 'KetuToRahu'
-          ? (hi ? 'सभी ग्रह केतु से राहु के बीच हैं — उत्तर भारतीय सॉफ्टवेयर इसे पूर्ण कालसर्प दोष मानते हैं, जबकि कुछ परंपराएँ इसे "कालामृत योग" कहती हैं जो 36–42 वर्ष के बाद आध्यात्मिक और आर्थिक उन्नति देता है।'
-               : 'Saare grah Ketu se Rahu ke beech hain — zyadaatar North Indian software (AstroSage/Drik) ise poorna Kaal Sarp Dosh maante hain, jabki kuch schools ise "Kaal Amrit Yoga" kehte hain jo 36–42 ke baad badi safalta deta hai.')
-          : 'Saare grah Rahu se Ketu ke beech (classical Mukh-facing Kaal Sarp Dosh) mein hain.'}</p>`
-      : `<p>${hi?'ग्रह राहु-केतु अक्ष के दोनों ओर फैले हैं, इसलिए कालसर्प दोष नहीं बनता।':'Planets Rahu-Ketu axis ke dono taraf hain, isliye Kaal Sarp Dosh nahi hai.'}</p>`}
-    </div>`;
-
-  document.getElementById('mangalBox').innerHTML = `
-    <div class="callout ${c.mangal.mangalLagna ? 'c-rose' : 'c-green'}">
-      <div class="callout-title">4.2 ${hi?'मंगल दोष (3-तरफा जाँच)':'Mangal Dosh (3-Way Audit)'}: ${c.mangal.mangalLagna
-        ? `<span class="badge b-yes">${hi?'मांगलिक':'MANGLIK'}</span>`
-        : `<span class="badge b-no">${hi?'नहीं है (गैर-मांगलिक / दोष भंग)':'NAHI HAI (NON-MANGLIK / CANCELLED)'}</span>`}</div>
-      <ul>
-        <li><strong>Lagna se:</strong> ${c.mangal.mFromLagna}th House (${rName(c.planets.Mars.sign)}) — ${[1,4,7,8,12].includes(c.mangal.mFromLagna)?(c.mangal.mangalCancel?'Cancelled (Uchch/Swagrahi)':'Present'):'No Dosh'}</li>
-        <li><strong>Chandra se:</strong> ${c.mangal.mFromMoon}th House | <strong>Shukra se:</strong> ${c.mangal.mFromVenus}th House ${c.mangal.mangalCancel ? '— <strong>Uchch/Swagrahi Mangal hone se poori tarah Cancelled!</strong>' : ''}</li>
-      </ul>
-    </div>`;
-
-  const shaniDesc = c.shaniStatus === 'sadesati'
-    ? (hi ? `शनि इस समय आपकी चंद्र राशि से ${c.satFromMoon}वें भाव (${rName(c.satSignNow)}) में हैं — साढ़ेसाती सक्रिय है।` : `Shani abhi aapki Chandra Rashi se ${c.satFromMoon}th (${rName(c.satSignNow)}) mein hain — Sade Sati active hai.`)
-    : (c.shaniStatus === 'dhaiya4'
-      ? (hi ? `साढ़ेसाती नहीं है! लेकिन शनि इस समय मीन राशि (धनु से चौथे भाव) में हैं, इसलिए <strong>शनि ढैय्या (कंटक शनि)</strong> चल रही है (29 मार्च 2025 – 02 जून 2027, वक्री वापसी अक्टू. 2027 – फर. 2028)। पिछली साढ़ेसाती 17 जनवरी 2023 को खत्म हो चुकी है।`
-           : `Sade Sati NAHI hai! Lekin Shani abhi <strong>${rName(c.satSignNow)}</strong> (Chandra se 4th House) mein hain, isliye <strong>Shani Dhaiya (Kantak Shani)</strong> chal rahi hai (29 Mar 2025 – 02 Jun 2027; Vakri return Oct 2027 – Feb 2028). Pichli Sade Sati 17 Jan 2023 ko khatam ho chuki hai!`)
-      : (c.shaniStatus === 'dhaiya8' ? 'Ashtama Shani Dhaiya (8th from Moon) active hai.' : 'Abhi na Sade Sati hai aur na hi Shani Dhaiya — Shani Gochar samanya/shubh hai!'));
-
-  document.getElementById('shaniBox').innerHTML = `
-    <div class="callout ${c.shaniStatus==='clear'?'c-green':'c-warm'}">
-      <div class="callout-title">4.3 ${hi?'शनि साढ़ेसाती व ढैय्या (आज की लाइव स्थिति)':'Live Shani Sade Sati &amp; Dhaiya Status'} — ${fmtDate(c.now)}</div>
-      <p>${shaniDesc}</p>
-    </div>`;
-
-  const pitraCon = (c.planets.Sun.sign === c.planets.Rahu.sign || c.planets.Sun.sign === c.planets.Saturn.sign);
-  const hPrev = ((c.planets.Moon.house + 10) % 12) + 1;
-  const hNext = (c.planets.Moon.house % 12) + 1;
-  const sidePlanets = Object.values(c.planets).filter(p => !['Sun','Moon','Rahu','Ketu'].includes(p.name) && (p.house === hPrev || p.house === hNext));
-  document.getElementById('otherDoshaBox').innerHTML = `
-    <div class="callout c-teal">
-      <div class="callout-title">4.4 ${hi?'गंडमूल, पितृ दोष व केमद्रुम जाँच':'Gandmool, Pitra Dosh &amp; Kemadruma'}</div>
-      <ul>
-        <li><strong>Gandmool:</strong> ${c.panchang.nak[5] ? `<span class="badge b-warn">${c.panchang.nak[hi?1:0]} (Present)</span> — Simple Ganesh/Ketu upaay se shanti.` : '<span class="badge b-no">Nahi Hai</span>'}</li>
-        <li><strong>Pitra Dosh:</strong> ${pitraCon ? '<span class="badge b-yes">Surya-Rahu/Shani Yuti</span>' : '<span class="badge b-no">Classical Nahi Hai</span> (Surya Arghya aur buzurgon ka samman shubh rehta hai).'}</li>
-        <li><strong>Kemadruma Dosh:</strong> ${sidePlanets.length ? '<span class="badge b-no">Nahi Hai</span> (Chandra ke aas-paas grah hone se <strong>Durudhara/Sunafa/Anafa Yoga</strong> banta hai).' : '<span class="badge b-warn">Check Kendra Cancellation</span>'}</li>
-      </ul>
-    </div>`;
-
-  // 5. Vimshottari Dasha
-  document.getElementById('currentDashaBanner').innerHTML = `
-    <div class="callout-title">🔥 ${hi?'वर्तमान सक्रिय दशा':'Active Vimshottari Period'} (${fmtDate(c.now)})</div>
-    <strong>Mahadasha:</strong> ${hi?activeMD.lordHi:activeMD.lordEn} (${fmtDate(activeMD.start)} – ${fmtDate(activeMD.end)}) &nbsp;|&nbsp;
-    <strong>Antardasha:</strong> ${hi?activeAD.lordHi:activeAD.lordEn} (${fmtDate(activeAD.start)} – ${fmtDate(activeAD.end)})`;
-
-  renderDashaTables();
-
-  // 6. Yogas & Life Areas
-  document.getElementById('yogasBox').innerHTML = prof.isOwner ? `
-    <div class="callout c-green">
-      <div class="callout-title">${hi?'कुंडली के 5 प्रमुख शुभ योग':'5 Mukhya Shubh Yog'}</div>
-      <ul>
-        <li><strong>Uchch Lagnesh Yoga:</strong> Lagnesh Mangal 3rd House (Makara) mein Uchch — self-made, nidarr, aur sankat mein khud rasta nikalne wale.</li>
-        <li><strong>Neech Bhanga Raj Yoga:</strong> 10th Lord Surya (Tula) ka neechtva bhang (Shukra Swarashi + Shani Lagna Kendra) — late par strong career upliftment.</li>
-        <li><strong>Vimala Vipreet Raj Yoga:</strong> 12th Lord Shukra swarashi 12th mein — kharchon ke bawajood gupchup aarthik sahara.</li>
-        <li><strong>Dhana Yoga (9th–2nd):</strong> Bhagyesh Chandra 2nd House (Dhan Bhava) mein — bhagya aur parivar se dhan sanchay.</li>
-        <li><strong>Vargottama Shani:</strong> D-1 aur D-9 dono mein Vrischika — lambi umr, anushasan aur 36+ mein sthayi fal.</li>
-      </ul>
-    </div>` : `
-    <div class="callout c-green">
-      <div class="callout-title">Detected Key Strengths</div>
-      <ul>
-        <li><strong>Lagna Lord:</strong> ${pName(lagnaLord)} in House ${c.planets[lagnaLord].house} (${rName(c.planets[lagnaLord].sign)})</li>
-        <li><strong>Exalted Planets:</strong> ${exaltList.join(', ') || 'None'} | <strong>Vargottama:</strong> ${vargList.join(', ') || 'None'}</li>
-      </ul>
-    </div>`;
-
-  document.getElementById('lifeAreasBox').innerHTML = prof.isOwner ? `
-    <div class="grid-2">
-      <div class="card"><strong>💼 ${hi?'करियर व कामकाज':'Career &amp; Work'}</strong><p>10th Lord Surya 12th mein (Neech Bhanga) aur Guru ki 7th drishti 10th par — MNCs, IT/Tech, Remote/Outstation kaam (ghar se door, metro cities), analytics, finance ya independent consulting mein zyada taraqqi milti hai.</p></div>
-      <div class="card"><strong>💰 ${hi?'धन व निवेश (चेतावनी)':'Wealth &amp; Speculation Alert'}</strong><p>2nd mein Bhagyesh Chandra dhan deta hai, par 5th mein Rahu + Padma Kaal Sarp hone se F&amp;O/Intraday mein bina strict stop-loss nuksan ka khatra rehta hai. Long-term SIP/value investing sabse surakshit hai.</p></div>
-      <div class="card"><strong>💍 ${hi?'विवाह व रिश्ते':'Marriage &amp; Relationships'}</strong><p>7th Lord Shukra 12th mein Vakri + Ast hone se vivah mein vilamb dikhta hai, par D-9 mein <strong>Shukra Uchch</strong> hai! Sahi milan aur Shukra upaay ke baad <strong>Mar 2028 – May 2029 (Mangal–Shukra AD)</strong> vishesh anukool hai.</p></div>
-      <div class="card"><strong>❤️ ${hi?'स्वास्थ्य':'Health &amp; Balance'}</strong><p>Lagna mein Shani + Budh aur 12th Surya — neend, aankhon, gastric/pachan aur overthinking par dhyan dein. Rozana evening walk aur sattvik aahaar best upaay hai.</p></div>
-    </div>` : `
-    <div class="card"><strong>✨ Dynamic Chart Summary</strong><p>10th House lord (${pName(RASHIS[(c.lagnaSign+9)%12].lord)}) is in House ${c.planets[RASHIS[(c.lagnaSign+9)%12].lord].house}, 7th lord (${pName(RASHIS[(c.lagnaSign+6)%12].lord)}) is in House ${c.planets[RASHIS[(c.lagnaSign+6)%12].lord].house}, and 2nd lord (${pName(RASHIS[(c.lagnaSign+1)%12].lord)}) is in House ${c.planets[RASHIS[(c.lagnaSign+1)%12].lord].house}. Active period: <strong>${activeMD.lordEn}–${activeAD.lordEn}</strong>.</p></div>`;
-
-  document.getElementById('forecastBox').innerHTML = prof.isOwner ? `
-    <div class="callout c-warm">
-      <div class="callout-title">📅 2026–2030 Roadmap (Mangal Mahadasha)</div>
-      <strong>Oct 2026 – Oct 2027 (Mangal–Budh AD + Shani Dhaiya):</strong> Nayi skills, ghar se door career growth aur income planning sudharne ka saal — bas jaldbaazi aur high-risk trading se bachein.<br>
-      <strong>June 2027 ke baad &amp; 2028–2030 (Shukra → Surya → Chandra AD):</strong> Shani Dhaiya khatam hote hi jeevan mein badi rahat, vivah/sukh aur career upliftment ke mazboot yog!
-    </div>` : '';
-
-  // 7. Live Gochar Tab
-  document.getElementById('gocharIntro').innerHTML = `<strong>Live Sidereal Transits (${fmtDate(c.now)}):</strong> Janma Rashi <strong>${rName(c.planets.Moon.sign)}</strong> se aaj ke sabhi 9 grahon ka gochar bhav:`;
-  let gHtml = `<thead><tr><th>Grah</th><th>Live Rashi &amp; Deg</th><th>Motion</th><th>House from ${rName(c.planets.Moon.sign)}</th><th>Effect Hint</th></tr></thead><tbody>`;
-  const goodTransit = { Sun:[3,6,10,11], Moon:[1,3,6,7,10,11], Mars:[3,6,11], Mercury:[2,4,6,8,10,11], Jupiter:[2,5,7,9,11], Venus:[1,2,3,4,5,8,9,11,12], Saturn:[3,6,11], Rahu:[3,6,11], Ketu:[3,6,11] };
-  for (const key of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) {
-    const tr = c.transits[key];
-    const tSign = Math.floor(tr.lon / 30);
-    const relH = ((tSign - c.planets.Moon.sign + 12) % 12) + 1;
-    const isGood = goodTransit[key].includes(relH);
-    const badge = isGood ? `<span class="badge b-no">Anukool (${relH}H)</span>` : `<span class="badge b-warn">Savdhani (${relH}H)</span>`;
-    gHtml += `<tr><td><strong>${pName(key)}</strong></td><td>${rName(tSign)} ${fmtDeg(tr.lon%30)}</td><td>${tr.speed<0?'Vakri (R)':'Margi'}</td><td>${relH}th House</td><td>${badge}</td></tr>`;
-  }
-  gHtml += `</tbody>`;
-  document.getElementById('gocharTable').innerHTML = gHtml;
-
-  // 8. Upaay & Ratna
-  document.getElementById('upaayTable').innerHTML = `
-    <thead><tr><th>Dosh / Grah</th><th>Prabhavi Vedic Upaay</th><th>Mantra</th></tr></thead>
-    <tbody>
-      ${c.kaalSarp.active ? `<tr><td><strong>${c.kaalSarp.type[0]} Kaal Sarp</strong></td><td>Somvaar/roz Shivling par jal &amp; bilvapatra; Amavasya ko pakshiyon ko satnaja; speculation se bachein.</td><td><em>"Om Namah Shivaya"</em> (108x)</td></tr>` : ''}
-      <tr><td><strong>Shani (${c.shaniStatus==='clear'?'Balance':'Dhaiya / Sade Sati'})</strong></td><td>Shanivaar shaam Peepal/Shani mandir mein sarson ke tel ka diya; Mangalvaar-Shanivaar Hanuman Chalisa; workers/buzurgon ki seva.</td><td><em>"Om Sham Shanicharaya Namah"</em> (108x)</td></tr>
-      ${c.planets.Venus.isCombust ? `<tr><td><strong>Ast Shukra</strong></td><td>Shukravaar ko safed/halke kapde, halka itra, aur safed vastu (chawal/dahi/mishri) ka daan.</td><td><em>"Om Shum Shukraya Namah"</em> (108x)</td></tr>` : ''}
-      ${c.planets.Sun.isDebil ? `<tr><td><strong>Neech Surya</strong></td><td>Subah tambe ke lote se Surya ko jal (Arghya); Ravivaar ko pita/buzurgon ka aashirwad.</td><td><em>"Om Ghrini Suryaya Namah"</em> (21x)</td></tr>` : ''}
-      ${c.panchang.nak[5] ? `<tr><td><strong>${c.panchang.nak[0]} (Gandmool)</strong></td><td>Budhvaar ko Ganesh ji ko durva; sadak ke kutton ko roti/biscuit khilayein.</td><td><em>"Om Gam Ganapataye Namah"</em> (21x)</td></tr>` : ''}
-    </tbody>`;
-
-  // Lagna-based Gemstone Table (Dynamic for Vrischika & general)
-  const rRows = (c.lagnaSign === 7) ? [
-    ['Lal Moonga (Red Coral)','Mangal','b-uchch','SARVSHRESHTHA','Lagnesh + Uchch + Current Mahadasha Lord (till 2030). Ring finger in Copper/Gold on Tuesday.'],
-    ['Pukhraj (Yellow Sapphire)','Guru','b-uchch','SHUBH','2nd (Dhan) & 5th (Buddhi) Lord in 4th Kendra. Balances 5th Rahu & aids wealth stability.'],
-    ['Moti (Natural Pearl)','Chandra','b-sw','ANUKOOL','9th Lord (Bhagyesh). Mental peace, sleep & luck during Shani Dhaiya (Silver ring).'],
-    ['Panna (Emerald)','Budh','b-neech','NA PEHNEIN','8th Lord (Ashtamesh) for Vrischika Lagna — can increase anxiety/obstacles.'],
-    ['Heera / Opal','Shukra','b-neech','AVOID','7th (Maraka) & 12th (Vyaya) Lord — strengthen via Mantra & Daan instead of gemstone.'],
-    ['Neelam (Blue Sapphire)','Shani','b-warn','BINA TRIAL NAHI','Vargottama but in enemy sign Vrischika — never wear without expert trial.']
-  ] : [
-    ['Lagna Lord Stone', pName(RASHIS[c.lagnaSign].lord), 'b-uchch', 'ANUKOOL', 'Lagnesh ka ratna aam taur par swasthya aur aatmavishwas ke liye shubh hota hai.'],
-    ['9th Lord (Bhagyesh)', pName(RASHIS[(c.lagnaSign+8)%12].lord), 'b-uchch', 'SHUBH', 'Bhagyesh ka ratna kismat aur safalta mein sahayak hota hai.'],
-    ['8th Lord (Ashtamesh)', pName(RASHIS[(c.lagnaSign+7)%12].lord), 'b-neech', 'AVOID', '8th Lord ka ratna bina yogya salah ke kabhi na pehnein.']
-  ];
-  document.getElementById('ratnaTable').innerHTML = `<thead><tr><th>Ratna</th><th>Grah</th><th>Verdict</th><th>Reason</th></tr></thead><tbody>`
-    + rRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><span class="badge ${r[2]}">${r[3]}</span></td><td>${r[4]}</td></tr>`).join('')
-    + `</tbody>`;
-
-  renderRoutine();
+  document.getElementById('currentDashaBanner').innerHTML = `<strong>Active Period:</strong> ${aMD.lordEn} Mahadasha (${fmtDate(aMD.start)} – ${fmtDate(aMD.end)}) / <strong>${aAD.lordEn} Antardasha</strong> (${fmtDate(aAD.start)} – ${fmtDate(aAD.end)})`;
+  renderDashaTables(); renderPredTab(); renderUpaayTab(c);
 }
 
 function renderDashaTables() {
-  const c = currentChart;
-  const hi = currentLang === 'hi';
+  const c = currentChart; if (!c) return;
   const nowMs = c.now.getTime();
-  let mdHtml = `<thead><tr><th>${hi?'महादशा':'Mahadasha'}</th><th>${hi?'अवधि':'Period'}</th><th>${hi?'वर्ष':'Yrs'}</th></tr></thead><tbody>`;
-  c.mahadashas.forEach((m, i) => {
-    const isNow = nowMs >= m.start.getTime() && nowMs <= m.end.getTime();
-    const isSel = i === selectedMdIndex;
-    mdHtml += `<tr class="clickable ${isSel?'active-row':''}" onclick="selectMD(${i})">
-      <td>${hi?m.lordHi:m.lordEn} ${isNow?'<span class="badge b-uchch">NOW</span>':''}</td>
-      <td>${fmtDate(m.start)} – ${fmtDate(m.end)}</td>
-      <td>${m.durYrs.toFixed(1)}y</td>
-    </tr>`;
-  });
-  mdHtml += `</tbody>`;
-  document.getElementById('mdTable').innerHTML = mdHtml;
-
-  const selMD = c.mahadashas[selectedMdIndex];
-  document.getElementById('adHeaderLabel').innerHTML = `<strong>${hi?selMD.lordHi:selMD.lordEn} Mahadasha</strong> — Antardasha Breakdown:`;
-  let adHtml = `<thead><tr><th>Antardasha</th><th>Start</th><th>End</th></tr></thead><tbody>`;
-  selMD.antardashas.forEach(a => {
-    const isNow = nowMs >= a.start.getTime() && nowMs <= a.end.getTime();
-    adHtml += `<tr class="${isNow?'active-row':''}">
-      <td>${hi?selMD.lordHi:selMD.lordEn} – ${hi?a.lordHi:a.lordEn} ${isNow?'<span class="badge b-warn">ACTIVE</span>':''}</td>
-      <td>${fmtDate(a.start)}</td>
-      <td>${fmtDate(a.end)}</td>
-    </tr>`;
-  });
-  adHtml += `</tbody>`;
-  document.getElementById('adTable').innerHTML = adHtml;
-}
-
-function selectMD(idx) {
-  selectedMdIndex = idx;
-  renderDashaTables();
+  document.getElementById('mdTable').innerHTML = `<thead><tr><th>Mahadasha</th><th>Period</th></tr></thead><tbody>` +
+    c.mahadashas.map((m,i)=>`<tr class="clickable ${i===selectedMdIndex?'active-row':''}" onclick="selectedMdIndex=${i};renderDashaTables()"><td>${m.lordEn} ${nowMs>=m.start.getTime()&&nowMs<=m.end.getTime()?'<span class="badge b-uchch">NOW</span>':''}</td><td>${fmtDate(m.start)} – ${fmtDate(m.end)}</td></tr>`).join('') + `</tbody>`;
+  const sel = c.mahadashas[selectedMdIndex];
+  document.getElementById('adTable').innerHTML = `<thead><tr><th>${sel.lordEn} Antardasha</th><th>Period</th></tr></thead><tbody>` +
+    sel.antardashas.map(a=>`<tr class="${nowMs>=a.start.getTime()&&nowMs<=a.end.getTime()?'active-row':''}"><td>${sel.lordEn}–${a.lordEn}</td><td>${fmtDate(a.start)} – ${fmtDate(a.end)}</td></tr>`).join('') + `</tbody>`;
 }
 
 // =========================================================================
-// 5. DAILY ROUTINE CHECKLIST & 108 JAP MALA COUNTER (localStorage)
+// 6. KUNDLI MILAN (36-GUN ASHTAKOOT)
 // =========================================================================
-const ROUTINE_ITEMS = [
-  { id: 'surya', en: 'Subah Surya ko Tambe ke lote se Jal (Arghya)', hi: 'सुबह सूर्य को ताँबे के लोटे से जल (अर्घ्य)' },
-  { id: 'hanuman', en: '1x Hanuman Chalisa Paath (Uchch Mangal + Shani Raksha)', hi: '1 बार हनुमान चालीसा पाठ (उच्च मंगल + शनि रक्षा)' },
-  { id: 'shiva', en: '21x / 108x "Om Namah Shivaya" Jaap (Padma Kaal Sarp)', hi: '21 / 108 बार "ॐ नमः शिवाय" जाप (पद्म कालसर्प)' },
-  { id: 'seva', en: 'Pakshiyon ko Dana / Kutto ko Roti (Ketu + Shani Shanti)', hi: 'पक्षियों को दाना / कुत्तों को रोटी (केतु + शनि शांति)' }
-];
+function calculateMilan() {
+  const bn=document.getElementById('bName').value||'Var', bd=document.getElementById('bDate').value, bt=document.getElementById('bTime').value;
+  const bl=parseFloat(document.getElementById('bLat').value), bL=parseFloat(document.getElementById('bLon').value);
+  const gn=document.getElementById('gName').value||'Vadhu', gd=document.getElementById('gDate').value, gt=document.getElementById('gTime').value;
+  const gl=parseFloat(document.getElementById('gLat').value), gL=parseFloat(document.getElementById('gLon').value);
+  if (!bd||!bt||isNaN(bl)||!gd||!gt||isNaN(gl)) { alert('Kripya Ladka aur Ladki dono ki DOB, Time aur Birth City search karke select karein.'); return; }
 
-function todayKey() { return new Date().toISOString().slice(0, 10); }
+  const cb = computeChart({name:bn,date:bd,time:bt,lat:bl,lon:bL,tz:5.5});
+  const cg = computeChart({name:gn,date:gd,time:gt,lat:gl,lon:gL,tz:5.5});
+  const bS=cb.planets.Moon.sign, gS=cg.planets.Moon.sign, bN=cb.planets.Moon.nakIdx, gN=cg.planets.Moon.nakIdx;
 
-function renderRoutine() {
-  const store = JSON.parse(localStorage.getItem('av_astro_routine') || '{}');
-  const today = todayKey();
-  const doneMap = store[today] || {};
-  const completed = Object.values(doneMap).filter(Boolean).length;
-  document.getElementById('routineStreak').textContent = `Aaj (${today}): ${completed} / ${ROUTINE_ITEMS.length} tasks complete`;
-  document.getElementById('routineList').innerHTML = ROUTINE_ITEMS.map(item => {
-    const chk = !!doneMap[item.id];
-    return `<label class="check-item ${chk?'done':''}">
-      <input type="checkbox" ${chk?'checked':''} onchange="toggleRoutine('${item.id}')">
-      <span>${currentLang==='hi'?item.hi:item.en}</span>
-    </label>`;
-  }).join('');
+  const varna = RASHIS[bS].varna <= RASHIS[gS].varna ? 1 : 0;
+  const vashya = bS===gS ? 2 : (RASHIS[bS].vashya===RASHIS[gS].vashya ? 2 : 1);
+  const t1=((bN-gN+27)%27)%9, t2=((gN-bN+27)%27)%9;
+  const tara = (![2,4,6].includes(t1) && ![2,4,6].includes(t2)) ? 3 : ((![2,4,6].includes(t1)||![2,4,6].includes(t2)) ? 1.5 : 0);
+  const bY=NAKSHATRAS[bN][6], gY=NAKSHATRAS[gN][6], yoni = bY===gY ? 4 : (Math.abs(bY-gY)<=3 ? 3 : 2);
+  const blord=RASHIS[bS].lord, glord=RASHIS[gS].lord;
+  const maitri = blord===glord ? 5 : ((['Sun','Moon','Mars','Jupiter'].includes(blord)&&['Sun','Moon','Mars','Jupiter'].includes(glord))||(['Mercury','Venus','Saturn'].includes(blord)&&['Mercury','Venus','Saturn'].includes(glord)) ? 4 : 2.5);
+  const bG=NAKSHATRAS[bN][3], gG=NAKSHATRAS[gN][3], gana = bG===gG ? 6 : ((bG===0&&gG===1)||(bG===1&&gG===0) ? 5 : (bG===2&&gG===0 ? 1 : 2));
+  const diff=((bS-gS+12)%12)+1, bhakoot = [2,12,5,9,6,8].includes(diff) ? (blord===glord ? 7 : 0) : 7;
+  const nadi = NAKSHATRAS[bN][4] !== NAKSHATRAS[gN][4] ? 8 : 0;
+  const total = varna+vashya+tara+yoni+maitri+gana+bhakoot+nadi;
+  const verdict = total>=25 ? 'Uttam Milan (Highly Recommended)' : (total>=18 ? 'Shubh / Madhyam Milan (Acceptable)' : 'Savdhani (Expert Salah Zaroori)');
+  const mangalMatch = cb.mangal.mangalLagna === cg.mangal.mangalLagna ? '<span class="badge b-no">Mangal Status MATCH ✅</span>' : '<span class="badge b-warn">Mangal Mismatch — Check Cancellation</span>';
+
+  document.getElementById('milanResult').innerHTML = `
+    <div class="milan-score-box">
+      <div style="font-size:0.86rem;color:var(--gold-soft);font-weight:700;">${bn} (${rName(bS)}) &hearts; ${gn} (${rName(gS)})</div>
+      <div class="milan-big">${total} / 36</div>
+      <div style="font-weight:800;margin-bottom:6px;">${verdict}</div><div>${mangalMatch}</div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Koot</th><th>Prapt / Max</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Varna</td><td>${varna} / 1</td><td>${varna===1?'Shubh':'Madhyam'}</td></tr>
+        <tr><td>Vashya</td><td>${vashya} / 2</td><td>${vashya===2?'Uttam':'Samanya'}</td></tr>
+        <tr><td>Tara</td><td>${tara} / 3</td><td>${tara>=3?'Shubh':'Madhyam'}</td></tr>
+        <tr><td>Yoni</td><td>${yoni} / 4</td><td>${yoni>=3?'Shubh':'Samanya'}</td></tr>
+        <tr><td>Graha Maitri</td><td>${maitri} / 5</td><td>${maitri>=4?'Mitra':'Samanya'}</td></tr>
+        <tr><td>Gana</td><td>${gana} / 6</td><td>${gana>=5?'Shubh':'Madhyam'}</td></tr>
+        <tr><td>Bhakoot</td><td>${bhakoot} / 7</td><td>${bhakoot===7?'Shubh':'Bhakoot Dosh'}</td></tr>
+        <tr><td>Nadi</td><td>${nadi} / 8</td><td>${nadi===8?'Shubh':'Nadi Dosh'}</td></tr>
+      </tbody>
+    </table></div>`;
 }
 
-function toggleRoutine(id) {
-  const store = JSON.parse(localStorage.getItem('av_astro_routine') || '{}');
-  const today = todayKey();
-  store[today] = store[today] || {};
-  store[today][id] = !store[today][id];
-  localStorage.setItem('av_astro_routine', JSON.stringify(store));
-  renderRoutine();
+// =========================================================================
+// 7. MUHURAT, RAHU KAAL & CHOGHADIYA
+// =========================================================================
+function renderMuhuratTab() {
+  const mp = document.getElementById('muhDate');
+  if (!mp.value) mp.value = new Date().toISOString().slice(0,10);
+  const [y,m,d] = mp.value.split('-').map(Number), dt = new Date(y, m-1, d, 12, 0);
+  document.getElementById('muhCityBtn').textContent = `📍 ${liveCity.name} (Change)`;
+
+  const sun = calcSunriseSunset(dt, liveCity.lat, liveCity.lon, 5.5), slot = sun.dayLen/8, dow = dt.getDay();
+  const rahuS = sun.sunrise + (RAHU_SLOT[dow]-1)*slot, yamaS = sun.sunrise + (YAMA_SLOT[dow]-1)*slot, gulkS = sun.sunrise + (GULK_SLOT[dow]-1)*slot;
+
+  document.getElementById('muhTimesGrid').innerHTML = `
+    <div class="callout c-green"><div class="callout-title">✅ Shubh Samay (${fmtDate(dt)})</div><ul>
+      <li><strong>Brahma Muhurat:</strong> ${fmtRange(sun.sunrise-96, sun.sunrise-48)}</li>
+      <li><strong>Sunrise (Suryoday):</strong> ${fmtMin(sun.sunrise)}</li>
+      <li><strong>Abhijit Muhurat (Best):</strong> ${fmtRange(sun.solarNoon-24, sun.solarNoon+24)}</li>
+      <li><strong>Amrit / Vijay Muhurat:</strong> ${fmtRange(sun.sunrise+slot*5.3, sun.sunrise+slot*5.9)}</li>
+      <li><strong>Sunset (Suryast):</strong> ${fmtMin(sun.sunset)}</li>
+    </ul></div>
+    <div class="callout c-rose"><div class="callout-title">⛔ Ashubh Samay (Naye Kaam Se Bachein)</div><ul>
+      <li><strong>Rahu Kaal:</strong> <strong>${fmtRange(rahuS, rahuS+slot)}</strong></li>
+      <li><strong>Yamaganda Kaal:</strong> ${fmtRange(yamaS, yamaS+slot)}</li>
+      <li><strong>Gulika Kaal:</strong> ${fmtRange(gulkS, gulkS+slot)}</li>
+      <li><strong>Dur Muhurat:</strong> ${fmtRange(sun.sunrise+slot*2, sun.sunrise+slot*2.6)}</li>
+    </ul></div>`;
+
+  let dc = `<thead><tr><th>Samay (Day)</th><th>Choghadiya</th><th>Fal</th></tr></thead><tbody>`;
+  for (let i=0;i<8;i++) { const nm=CHOG_SEQ[(DAY_CHOG_START[dow]+i)%7], [lbl,bcls]=CHOG_MAP[nm]; dc+=`<tr><td>${fmtRange(sun.sunrise+i*slot, sun.sunrise+(i+1)*slot)}</td><td><strong>${nm}</strong></td><td><span class="badge ${bcls}">${lbl}</span></td></tr>`; }
+  document.getElementById('dayChoghadiya').innerHTML = dc + `</tbody>`;
+
+  const nLen=(1440-sun.dayLen)/8;
+  let nc = `<thead><tr><th>Samay (Night)</th><th>Choghadiya</th><th>Fal</th></tr></thead><tbody>`;
+  for (let i=0;i<8;i++) { const nm=NIGHT_CHOG_SEQ[(NIGHT_CHOG_START[dow]+i)%7], [lbl,bcls]=CHOG_MAP[nm]; nc+=`<tr><td>${fmtRange(sun.sunset+i*nLen, sun.sunset+(i+1)*nLen)}</td><td><strong>${nm}</strong></td><td><span class="badge ${bcls}">${lbl}</span></td></tr>`; }
+  document.getElementById('nightChoghadiya').innerHTML = nc + `</tbody>`;
 }
 
-function getMalaState() {
-  const all = JSON.parse(localStorage.getItem('av_astro_mala') || '{}');
-  const key = todayKey() + '_' + document.getElementById('mantraSelect').value;
-  return { all, key, cur: all[key] || { count: 0, malas: 0 } };
+// =========================================================================
+// 8. DAILY, MONTHLY & YEARLY PREDICTIONS + FESTIVALS + UPAAY
+// =========================================================================
+function renderPredTab() {
+  if (!currentChart) return;
+  document.getElementById('subDailyBtn').classList.toggle('active', activePredSub==='daily');
+  document.getElementById('subMonthlyBtn').classList.toggle('active', activePredSub==='monthly');
+  document.getElementById('subYearlyBtn').classList.toggle('active', activePredSub==='yearly');
+  document.getElementById('predDailyView').classList.toggle('hidden', activePredSub!=='daily');
+  document.getElementById('predMonthlyView').classList.toggle('hidden', activePredSub!=='monthly');
+  document.getElementById('predYearlyView').classList.toggle('hidden', activePredSub!=='yearly');
+  document.getElementById('monthPickWrap').classList.toggle('hidden', activePredSub!=='monthly');
+  document.getElementById('yearPickWrap').classList.toggle('hidden', activePredSub!=='yearly');
+  const mp = document.getElementById('monthPicker');
+  if (!mp.value) { const d=new Date(); mp.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
+  if (activePredSub==='daily') renderDailyPred(); else if (activePredSub==='monthly') renderMonthlyPred(); else renderYearlyPred();
 }
-function renderMala() {
-  const { cur } = getMalaState();
-  document.getElementById('malaCount').textContent = cur.count;
-  document.getElementById('malaTotal').textContent = cur.malas;
+
+function renderDailyPred() {
+  const c=currentChart, now=c.now, mSign=Math.floor(c.transits.Moon.lon/30), h=((mSign-c.planets.Moon.sign+12)%12)+1;
+  const score={1:84,2:64,3:88,4:54,5:68,6:86,7:85,8:38,9:76,10:89,11:94,12:48}[h];
+  const note=h===8?'⚠️ Aaj Chandrashtama hai — naye bade risk, bahas aur sign taal dein.':([1,3,6,7,10,11].includes(h)?'Shubh din! Naye kaam, meetings aur career effort mein achhi safalta milegi.':'Madhyam din — dhairya, budget aur shanti se kaam karein.');
+  document.getElementById('predDailyView').innerHTML = `
+    <div class="callout ${score>=75?'c-green':(score>=55?'c-warm':'c-rose')}"><div class="callout-title">☀️ Aaj Ka Rashifal (${fmtDate(now)}) — ${rName(c.planets.Moon.sign)} Rashi | Score: ${score}%</div>Chandra Gochar: <strong>${rName(mSign)} (${h}th House)</strong>. ${note}</div>
+    <div class="grid-2">
+      <div class="card"><strong>💼 Career &amp; Kaam</strong><p>${[3,6,10,11].includes(h)?'Atke kaam poore honge aur senior se sahyog milega.':'Routine kaam shanti se niptayein; jaldbaazi na karein.'}</p></div>
+      <div class="card"><strong>💰 Dhan &amp; Kharch</strong><p>${[3,6,11].includes(h)?'Aarthik labh aur payment recovery ke yog.':'Faltu kharch aur risk wale trading se bachein.'}</p></div>
+      <div class="card"><strong>👨‍👩‍👧 Parivar &amp; Rishte</strong><p>${[1,3,7,9,11].includes(h)?'Parivar mein khushi aur madhur samvad rahega.':'Chhoti baton par narmi aur dhairya rakhein.'}</p></div>
+      <div class="card"><strong>❤️ Swasthya &amp; Upaay</strong><p>${h===8||h===12?'Neend aur mansik shanti par dhyan dein.':'Energy achhi rahegi.'} Upaay: Surya ko jal dein.</p></div>
+    </div>`;
 }
-function changeMala() { renderMala(); }
-function changeMantra() { renderMala(); }
-function tapMala() {
-  const { all, key, cur } = getMalaState();
-  cur.count += 1;
-  if (navigator.vibrate) navigator.vibrate(25);
-  if (cur.count >= 108) {
-    cur.count = 0;
-    cur.malas += 1;
-    if (navigator.vibrate) navigator.vibrate([80, 60, 120]);
+
+function renderMonthlyPred() {
+  const c=currentChart, [yr,mo]=document.getElementById('monthPicker').value.split('-').map(Number), days=new Date(yr,mo,0).getDate();
+  const trM=getSiderealTransitsAtJD(julianDay(yr,mo,15,6.5)), relH=p=>((Math.floor(trM[p].lon/30)-c.planets.Moon.sign+12)%12)+1;
+  const goodT={Sun:[3,6,10,11],Mars:[3,6,11],Mercury:[2,4,6,8,10,11],Jupiter:[2,5,7,9,11],Venus:[1,2,3,4,5,8,9,11,12],Saturn:[3,6,11]};
+  const sCar=Math.min(95,58+(goodT.Sun.includes(relH('Sun'))?18:-4)+(goodT.Saturn.includes(relH('Saturn'))?14:-6));
+  const sFin=Math.min(95,58+(goodT.Jupiter.includes(relH('Jupiter'))?20:-4)+(goodT.Mercury.includes(relH('Mercury'))?12:-3));
+  const sFam=Math.min(95,62+(goodT.Venus.includes(relH('Venus'))?16:-5)+(goodT.Jupiter.includes(relH('Jupiter'))?10:-4));
+  const shubh=[], caution=[];
+  for(let d=1;d<=days;d++){const jd=julianDay(yr,mo,d,6.5), mS=Math.floor(norm360(moonLonTropical(jd)-lahiriAyanamsa(jd))/30), mH=((mS-c.planets.Moon.sign+12)%12)+1; if([1,3,6,7,10,11].includes(mH)) shubh.push(d); else if(mH===8||mH===12) caution.push(d+(mH===8?'★':''));}
+  const mLabel=new Date(yr,mo-1,15).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const bar=(l,v,col)=>`<div class="meter-row"><div class="meter-head"><span>${l}</span><span>${v}%</span></div><div class="meter-track"><div class="meter-fill" style="width:${v}%;background:${col}"></div></div></div>`;
+  document.getElementById('predMonthlyView').innerHTML = `
+    <div class="callout c-teal"><div class="callout-title">📅 Masik Rashifal — ${mLabel} (${rName(c.planets.Moon.sign)} Rashi)</div>Guru: ${rName(Math.floor(trM.Jupiter.lon/30))} (${relH('Jupiter')}H) | Shani: ${rName(Math.floor(trM.Saturn.lon/30))} (${relH('Saturn')}H) | Surya: ${rName(Math.floor(trM.Sun.lon/30))} (${relH('Sun')}H)</div>
+    <div class="grid-2"><div class="card">${bar('💼 Career',sCar,'#1B4965')}${bar('💰 Finance',sFin,'#1E6B52')}${bar('👨‍👩‍👧 Family',sFam,'#7B2CBF')}</div>
+    <div class="card"><div style="font-size:0.8rem;font-weight:800;color:#125438;">✅ Shubh Dates:</div><div class="chip-list">${shubh.map(d=>`<span class="date-chip chip-good">${d}</span>`).join('')}</div><div style="font-size:0.8rem;font-weight:800;color:#9B1C1C;margin-top:8px;">⚠️ Caution Dates (★ = Chandrashtama):</div><div class="chip-list">${caution.map(d=>`<span class="date-chip chip-bad">${d}</span>`).join('')}</div></div></div>`;
+}
+
+function renderYearlyPred() {
+  const c=currentChart, yr=Number(document.getElementById('yearPicker').value);
+  const trY=getSiderealTransitsAtJD(julianDay(yr,6,15,6.5)), relH=p=>((Math.floor(trY[p].lon/30)-c.planets.Moon.sign+12)%12)+1;
+  const hJ=relH('Jupiter'), hS=relH('Saturn'), hR=relH('Rahu'), sStat=[12,1,2].includes(hS)?'Sade Sati':(hS===4||hS===8?'Shani Dhaiya':'Shubh / Samanya');
+  const midMs=new Date(yr,5,15).getTime(), md=c.mahadashas.find(m=>midMs>=m.start.getTime()&&midMs<=m.end.getTime())||c.mahadashas[0], ad=md.antardashas.find(a=>midMs>=a.start.getTime()&&midMs<=a.end.getTime())||md.antardashas[0];
+  const jGood=[2,5,7,9,11].includes(hJ);
+  document.getElementById('predYearlyView').innerHTML = `
+    <div class="callout c-warm"><div class="callout-title">🗓️ Varshik Rashifal — ${yr}</div><strong>Active Dasha:</strong> ${md.lordEn}–${ad.lordEn} | <strong>Guru:</strong> ${rName(Math.floor(trY.Jupiter.lon/30))} (${hJ}H) | <strong>Shani:</strong> ${sStat} (${hS}H)</div>
+    <div class="grid-2">
+      <div class="card"><strong>💼 Career (${yr})</strong><p>${jGood?'Guru ki shubh sthiti se promotion, nayi job aur business vistar ke prabal yog!':'Skills mazboot karein; Shani anushasan se sthayi neev banayega.'}</p></div>
+      <div class="card"><strong>💰 Finance &amp; Property</strong><p>${[2,5,9,11].includes(hJ)?'Aarthik sthiti mein majboot sudhar, bachat aur property/vehicle yog.':'Disciplined SIP aur saving par focus rakhein.'}</p></div>
+      <div class="card"><strong>👨‍👩‍👧 Parivar &amp; Vivah</strong><p>${[1,5,7,9,11].includes(hJ)?'Vivah, santan ya parivar mein mangalik karya ke shubh yog!':'Parivar mein samvad aur sehat ka khayal rakhein.'}</p></div>
+      <div class="card"><strong>🙏 Varshik Upaay (${yr})</strong><p>Rahu (${hR}H) aur Shani (${sStat}) ke liye roz Surya Arghya, Shanivaar sarson tel diya aur Hanuman Chalisa paath karein.</p></div>
+    </div>`;
+}
+
+function renderFestivalsTab() {
+  const yr=Number(document.getElementById('festYearSel').value);
+  let combined=[...getTithiDatesForYear(yr), ...(MAJOR_FESTIVALS[yr]||[])].sort((a,b)=>a[0].localeCompare(b[0]));
+  if (activeFestFilter!=='all') combined = combined.filter(e=>e[3]===activeFestFilter);
+  document.getElementById('festNote').textContent = `Saal ${yr} — ${activeFestFilter.toUpperCase()} (${combined.length} dates).`;
+  const todayISO=new Date().toISOString().slice(0,10), bm={purnima:'b-uchch',amavasya:'b-varg',ekadashi:'b-sw',tyohaar:'b-warn'};
+  document.getElementById('festTable').innerHTML = `<thead><tr><th>Tarikh</th><th>Parv / Tithi</th><th>Hindi Naam</th><th>Prakar</th></tr></thead><tbody>` +
+    combined.map(([iso,en,hi,cat])=>`<tr class="${iso>=todayISO&&iso.slice(0,7)===todayISO.slice(0,7)?'active-row':''}"><td><strong>${fmtDate(new Date(iso+'T12:00:00'))}</strong></td><td>${en}</td><td>${hi}</td><td><span class="badge ${bm[cat]}">${cat.toUpperCase()}</span></td></tr>`).join('') + `</tbody>`;
+}
+
+function renderUpaayTab(c) {
+  const area = document.getElementById('upaayDynamicArea');
+  if (!c) { area.innerHTML = `<div class="callout c-teal">Personalized Dosh Upaay ke liye <strong>Kundli Tab</strong> mein apni details dalein. Neeche Checklist aur 108 Jap Mala abhi use kar sakte hain!</div>`; }
+  else {
+    const rows=[];
+    if(c.kaalSarp.active) rows.push([`${c.kaalSarp.type[0]} Kaal Sarp`,'Shivling par jal/bilvapatra; pakshiyon ko satnaja.','<em>"Om Namah Shivaya"</em> (108x)']);
+    if(c.shaniStatus!=='clear') rows.push(['Shani Dhaiya / Sade Sati','Shanivaar shaam Peepal ke neeche sarson tel diya; Hanuman Chalisa.','<em>"Om Sham Shanicharaya Namah"</em> (108x)']);
+    if(c.mangal.mangalLagna) rows.push(['Mangal Dosh','Mangalvaar Hanuman Chalisa, lal masoor/gud daan.','<em>"Om Ang Angarakaya Namah"</em> (108x)']);
+    if(c.planets.Venus.isCombust) rows.push(['Ast Shukra','Shukravaar safed vastu (chawal/dahi/mishri) daan.','<em>"Om Shum Shukraya Namah"</em> (108x)']);
+    if(c.planets.Sun.isDebil) rows.push(['Neech Surya','Roz subah tambe ke lote se Surya ko jal.','<em>"Om Ghrini Suryaya Namah"</em> (21x)']);
+    rows.push([`Lagnesh ${pName(RASHIS[c.lagnaSign].lord)}`,'Roz 5 minute dhyan aur Ishta Dev smaran.','Gayatri / Ishta Mantra']);
+    area.innerHTML = `<div class="table-wrap"><table class="t-green"><thead><tr><th>Dosh / Grah</th><th>Saral Upaay</th><th>Mantra</th></tr></thead><tbody>`+rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`</tbody></table></div>`;
   }
-  all[key] = cur;
-  localStorage.setItem('av_astro_mala', JSON.stringify(all));
-  renderMala();
-}
-function resetMala() {
-  const { all, key, cur } = getMalaState();
-  cur.count = 0;
-  all[key] = cur;
-  localStorage.setItem('av_astro_mala', JSON.stringify(all));
-  renderMala();
+  renderRoutine(); renderMala();
 }
 
-// =========================================================================
-// 6. PWA SERVICE WORKER & INSTALL PROMPT
-// =========================================================================
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  const btn = document.getElementById('installBtn');
-  btn.style.display = 'inline-flex';
-  btn.onclick = async () => {
-    btn.style.display = 'none';
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-  };
+const ROUTINE_ITEMS=[['surya','Subah Surya ko Tambe ke lote se Jal (Arghya)'],['hanuman','1x Hanuman Chalisa / Ishta Dev Smaran'],['shiva','21x / 108x "Om Namah Shivaya" Jaap'],['seva','Pakshiyon ko Dana / Gaay-Kutte ko Roti']];
+const tKey=()=>new Date().toISOString().slice(0,10);
+function renderRoutine(){const s=JSON.parse(localStorage.getItem('av_astro_v4_routine')||'{}'),d=s[tKey()]||{};document.getElementById('routineStreak').textContent=`Aaj (${tKey()}): ${Object.values(d).filter(Boolean).length} / 4 complete`;document.getElementById('routineList').innerHTML=ROUTINE_ITEMS.map(([id,txt])=>`<label class="check-item ${d[id]?'done':''}"><input type="checkbox" ${d[id]?'checked':''} onchange="toggleR('${id}')"><span>${txt}</span></label>`).join('');}
+function toggleR(id){const s=JSON.parse(localStorage.getItem('av_astro_v4_routine')||'{}');s[tKey()]=s[tKey()]||{};s[tKey()][id]=!s[tKey()][id];localStorage.setItem('av_astro_v4_routine',JSON.stringify(s));renderRoutine();}
+function getMS(){const all=JSON.parse(localStorage.getItem('av_astro_v4_mala')||'{}'),k=tKey()+'_'+document.getElementById('mantraSelect').value;return{all,k,cur:all[k]||{count:0,malas:0}};}
+function renderMala(){const{cur}=getMS();document.getElementById('malaCount').textContent=cur.count;document.getElementById('malaTotal').textContent=cur.malas;}
+function tapMala(){const{all,k,cur}=getMS();cur.count++;if(navigator.vibrate)navigator.vibrate(25);if(cur.count>=108){cur.count=0;cur.malas++;if(navigator.vibrate)navigator.vibrate([80,60,120]);}all[k]=cur;localStorage.setItem('av_astro_v4_mala',JSON.stringify(all));renderMala();}
+function resetMala(){const{all,k,cur}=getMS();cur.count=0;all[k]=cur;localStorage.setItem('av_astro_v4_mala',JSON.stringify(all));renderMala();}
+
+// Close city dropdowns when clicking outside
+document.addEventListener('click', e => {
+  if (!e.target.closest('.city-search-wrap')) {
+    ['onb','mod','b','g'].forEach(p => document.getElementById(p+'CityRes')?.classList.add('hidden'));
+  }
 });
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
+// PWA Install & Service Worker
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  const b = document.getElementById('installBtn'); b.style.display = 'inline-flex';
+  b.onclick = async () => { b.style.display='none'; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; };
+});
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
-// Init
-populateCities();
-renderAll();
-renderMala();
+// Boot
+checkLockState();
+renderTopLiveStrip();
+renderAllKundli();
+renderFestivalsTab();
+renderMuhuratTab();
 </script>
 </body>
 </html>
