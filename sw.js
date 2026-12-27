@@ -1,4 +1,4 @@
-const CACHE_NAME = 'av-vedic-astro-v5-1';
+const CACHE_NAME = 'av-vedic-astro-v6.2';
 const ASSETS = [
   './',
   './index.html',

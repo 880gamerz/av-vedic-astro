@@ -1,13 +1,13 @@
 {
-  "name": "AV Vedic Astro — Sampoorna Kundli, Milan & Rashifal",
+  "name": "AV Vedic Astro — Sampoorna Kundli, Panchang, Milan & Numerology",
   "short_name": "AV Astro",
-  "description": "Sampoorna Vedic Kundli (D-1/D-9/Chandra), 36-Gun Milan, 12-Rashi Daily/Weekly/Monthly/Yearly Rashifal, Shuddh Muhurat, Rahu Kaal & Hindu Tyohaar.",
+  "description": "Complete Vedic Astrology, Pro Panchang (Hora, Choghadiya, Lagna Talika), 6-Chart Kundli, 36-Gun Milan, 12-Rashi Rashifal & Chaldean Name Numerology Suite.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FFF8EE",
-  "theme_color": "#6B1D2B",
+  "background_color": "#FFF9FB",
+  "theme_color": "#A63B5B",
   "lang": "en-IN",
   "icons": [
     {
